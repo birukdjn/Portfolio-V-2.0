@@ -118,26 +118,26 @@ export default function Navbar({ onOpenCommandPalette }) {
       >
         Skip to main content
       </a>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex justify-between items-center">
+      <div className="layout-container py-3 sm:py-3.5 flex justify-between items-center gap-2">
         {/* Logo and Main Nav */}
-        <div className="flex items-center space-x-6">
-          <Link href="/" className="flex items-center space-x-3 text-white hover:opacity-90 transition-opacity">
+        <div className="flex items-center space-x-4 xl:space-x-6 min-w-0">
+          <Link href="/" className="flex items-center space-x-2.5 xs:space-x-3 text-white hover:opacity-90 transition-opacity shrink-0">
             <Image
               src="/logo.png"
               alt="Birukdjn Logo"
               width={44}
               height={44}
-              className="h-11 w-11 rounded-lg"
+              className="h-9 w-9 xs:h-10 xs:w-10 sm:h-11 sm:w-11 rounded-lg shrink-0"
               quality={100}
               priority
             />
-            <div className="flex flex-col">
-              <span className="font-bold text-xl bg-gradient-to-r from-indigo-400 to-purple-300 bg-clip-text text-transparent leading-none">
+            <div className="flex flex-col min-w-0">
+              <span className="font-bold text-lg xs:text-xl bg-gradient-to-r from-indigo-400 to-purple-300 bg-clip-text text-transparent leading-none">
                 Birukdjn
               </span>
               {time && (
-                <span className="text-[10px] font-mono text-indigo-300 flex items-center space-x-1 mt-1">
-                  <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
+                <span className="hidden xs:flex text-[10px] font-mono text-indigo-300 items-center space-x-1 mt-1 truncate">
+                  <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse shrink-0"></span>
                   <span>Addis Ababa ({time} EAT)</span>
                 </span>
               )}
@@ -145,11 +145,12 @@ export default function Navbar({ onOpenCommandPalette }) {
           </Link>
 
           {/* Desktop Menu */}
-          <ul className="hidden lg:flex space-x-5 font-medium text-sm">
+          <ul className="hidden lg:flex space-x-4 xl:space-x-6 font-medium text-sm 2xl:text-[15px]">
             <li><NavLink href="/" activeSection={activeSection} pathname={pathname}>Home</NavLink></li>
             <li><NavLink href="/#about" activeSection={activeSection} pathname={pathname}>About</NavLink></li>
             <li><NavLink href="/#skills" activeSection={activeSection} pathname={pathname}>Skills</NavLink></li>
             <li><NavLink href="/#projects" activeSection={activeSection} pathname={pathname}>Projects</NavLink></li>
+            <li><NavLink href="/#architecture" activeSection={activeSection} pathname={pathname}>Architecture</NavLink></li>
             <li><NavLink href="/#experience" activeSection={activeSection} pathname={pathname}>Experience</NavLink></li>
             <li><NavLink href="/#blogs" activeSection={activeSection} pathname={pathname}>Blogs</NavLink></li>
             <li><NavLink href="/#contact" activeSection={activeSection} pathname={pathname}>Contact</NavLink></li>
@@ -157,18 +158,18 @@ export default function Navbar({ onOpenCommandPalette }) {
         </div>
 
         {/* Right Section */}
-        <div className="flex items-center space-x-2">
+        <div className="flex items-center space-x-1.5 xs:space-x-2 shrink-0">
           {onOpenCommandPalette && (
             <button
               type="button"
               onClick={onOpenCommandPalette}
-              className="hidden sm:flex items-center space-x-2 bg-slate-950/80 hover:bg-slate-800 border border-slate-700 hover:border-indigo-500/50 text-slate-300 hover:text-white px-2.5 py-1.5 rounded-md transition-colors text-xs font-mono"
+              className="flex items-center space-x-1.5 sm:space-x-2 bg-slate-950/80 hover:bg-slate-800 border border-slate-700 hover:border-indigo-500/50 text-slate-300 hover:text-white px-2 sm:px-2.5 py-1.5 rounded-md transition-colors text-xs font-mono"
               aria-label="Open command palette"
               title="Quick navigation (Ctrl/Cmd + K)"
             >
               <Search className="w-3.5 h-3.5 text-indigo-400" />
               <span className="hidden xl:inline">Search</span>
-              <kbd className="px-1.5 py-0.5 text-[10px] bg-slate-800 border border-slate-700 rounded text-slate-400">
+              <kbd className="hidden sm:inline px-1.5 py-0.5 text-[10px] bg-slate-800 border border-slate-700 rounded text-slate-400">
                 ⌘K
               </kbd>
             </button>
@@ -176,7 +177,7 @@ export default function Navbar({ onOpenCommandPalette }) {
 
           <Link
             href="/certifications"
-            className="hidden md:flex items-center space-x-2 border border-slate-700 hover:border-indigo-500/60 hover:bg-slate-800 text-slate-200 hover:text-white px-3 py-1.5 rounded-md transition-colors duration-200"
+            className="hidden md:flex items-center space-x-2 border border-slate-700 hover:border-indigo-500/60 hover:bg-slate-800 text-slate-200 hover:text-white px-2.5 lg:px-3 py-1.5 rounded-md transition-colors duration-200"
           >
             <Award className="h-4 w-4 text-indigo-400" />
             <span className="text-sm font-medium">Certifications</span>
@@ -185,36 +186,38 @@ export default function Navbar({ onOpenCommandPalette }) {
           <a
             href="/resume.pdf"
             download="Biruk_Dejene_Resume.pdf"
-            className="flex items-center space-x-2 bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1.5 rounded-md transition-colors duration-200 shadow-sm"
+            className="flex items-center space-x-1.5 xs:space-x-2 bg-indigo-600 hover:bg-indigo-500 text-white px-2.5 xs:px-3 py-1.5 rounded-md transition-colors duration-200 shadow-sm"
+            aria-label="Download Resume PDF"
           >
-            <span className="group flex items-center space-x-2">
+            <span className="group flex items-center space-x-1.5 xs:space-x-2">
               <FileText className="h-4 w-4 group-hover:hidden" />
               <Download className="hidden h-4 w-4 group-hover:flex" />
-              <span className="text-sm font-medium">Resume</span>
+              <span className="hidden xs:inline text-xs sm:text-sm font-medium">Resume</span>
             </span>
           </a>
 
-          {/* Mobile Toggle */}
+          {/* Mobile & Tablet Toggle */}
           <button
             type="button"
             onClick={() => setOpen(!open)}
-            className="lg:hidden text-gray-400 focus:outline-none hover:text-white p-2 rounded-lg hover:bg-gray-800 transition-colors"
+            className="lg:hidden text-gray-400 focus:outline-none hover:text-white p-1.5 xs:p-2 rounded-lg hover:bg-gray-800 transition-colors"
             aria-label="Toggle menu"
             aria-expanded={open}
           >
-            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            {open ? <X className="h-5 w-5 xs:h-6 xs:w-6" /> : <Menu className="h-5 w-5 xs:h-6 xs:w-6" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Dropdown */}
+      {/* Mobile & Tablet Dropdown */}
       {open && (
-        <div className="lg:hidden bg-slate-900 border-t border-slate-800 shadow-xl">
+        <div className="lg:hidden bg-slate-900 border-t border-slate-800 shadow-xl max-h-[calc(100dvh-4rem)] overflow-y-auto">
           <ul className="flex flex-col py-2">
             <li><NavLink href="/" mobile activeSection={activeSection} pathname={pathname} onClick={() => setOpen(false)}>Home</NavLink></li>
             <li><NavLink href="/#about" mobile activeSection={activeSection} pathname={pathname} onClick={() => setOpen(false)}>About</NavLink></li>
             <li><NavLink href="/#skills" mobile activeSection={activeSection} pathname={pathname} onClick={() => setOpen(false)}>Skills</NavLink></li>
             <li><NavLink href="/#projects" mobile activeSection={activeSection} pathname={pathname} onClick={() => setOpen(false)}>Projects</NavLink></li>
+            <li><NavLink href="/#architecture" mobile activeSection={activeSection} pathname={pathname} onClick={() => setOpen(false)}>Architecture</NavLink></li>
             <li><NavLink href="/#experience" mobile activeSection={activeSection} pathname={pathname} onClick={() => setOpen(false)}>Experience</NavLink></li>
             <li><NavLink href="/#blogs" mobile activeSection={activeSection} pathname={pathname} onClick={() => setOpen(false)}>Blogs</NavLink></li>
             <li><NavLink href="/#contact" mobile activeSection={activeSection} pathname={pathname} onClick={() => setOpen(false)}>Contact</NavLink></li>

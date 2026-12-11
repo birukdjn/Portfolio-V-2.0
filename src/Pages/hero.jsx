@@ -36,7 +36,7 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="relative w-full min-h-[90vh] lg:min-h-screen bg-slate-950 text-white flex items-center justify-center overflow-hidden py-12 sm:py-16 lg:py-24"
+      className="relative w-full min-h-[calc(100dvh-5rem)] bg-slate-950 text-white flex items-center justify-center overflow-hidden py-10 sm:py-16 lg:py-20 2xl:py-28"
     >
       {/* Enhanced Ambient Background */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -47,7 +47,7 @@ export default function HeroSection() {
         <div className="absolute inset-0 bg-[linear-gradient(rgba(99,102,241,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(99,102,241,0.05)_1px,transparent_1px)] bg-[size:32px_32px] sm:bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,black,transparent)] animate-grid-flow"></div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col-reverse lg:flex-row items-center justify-between gap-8 sm:gap-12 lg:gap-14 z-10 w-full">
+      <div className="layout-container flex flex-col-reverse lg:flex-row items-center justify-between gap-8 sm:gap-12 lg:gap-14 2xl:gap-20 z-10">
         {/* Text Content */}
         <motion.div
           className="w-full lg:w-[56%] space-y-5 sm:space-y-6 text-center lg:text-left"
@@ -105,7 +105,7 @@ export default function HeroSection() {
             </motion.div>
 
             <motion.h1
-              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight leading-tight"
+              className="text-3xl xs:text-4xl md:text-5xl lg:text-6xl 2xl:text-7xl font-black tracking-tight leading-tight"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
@@ -116,7 +116,7 @@ export default function HeroSection() {
             </motion.h1>
 
             <motion.p
-              className="text-base sm:text-xl text-slate-300 leading-relaxed font-light max-w-2xl mx-auto lg:mx-0"
+              className="text-sm xs:text-base sm:text-xl 2xl:text-2xl text-slate-300 leading-relaxed font-light max-w-2xl 2xl:max-w-3xl mx-auto lg:mx-0"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
@@ -215,7 +215,7 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.7 }}
-            className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2"
+            className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2"
           >
             {proofPoints.map((item) => (
               <div
@@ -241,7 +241,7 @@ export default function HeroSection() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
-          <div className="relative w-56 h-56 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-96 lg:h-96 max-w-[75vw] max-h-[75vw]">
+          <div className="relative w-52 h-52 xs:w-60 xs:h-60 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-96 lg:h-96 2xl:w-[440px] 2xl:h-[440px] 3xl:w-[500px] 3xl:h-[500px] max-w-[76vw] max-h-[76vw]">
             <div className="absolute inset-0 bg-gradient-to-br from-indigo-600/30 to-purple-600/30 rounded-full blur-2xl animate-pulse-slow"></div>
 
             {/* Orbiting Rings */}
@@ -265,19 +265,19 @@ export default function HeroSection() {
                 height={500}
                 className="rounded-full object-cover w-full h-full border-4 border-slate-800/80 shadow-2xl"
                 priority
-                sizes="(max-width: 640px) 224px, (max-width: 768px) 288px, (max-width: 1024px) 320px, 384px"
+                sizes="(max-width: 640px) 240px, (max-width: 1024px) 320px, (max-width: 1536px) 384px, 500px"
               />
             </div>
 
             {/* Architecture Floating Badge */}
-            <div className="absolute -bottom-2 -left-2 sm:bottom-2 sm:left-2 z-20 bg-slate-900/90 backdrop-blur-md border border-indigo-500/30 px-3 py-1.5 rounded-xl shadow-lg flex items-center space-x-2 text-xs font-mono text-indigo-300">
-              <ShieldCheck className="w-4 h-4 text-emerald-400" />
+            <div className="absolute bottom-0 left-0 sm:bottom-2 sm:left-2 z-20 bg-slate-900/90 backdrop-blur-md border border-indigo-500/30 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl shadow-lg flex items-center space-x-1.5 sm:space-x-2 text-[10px] sm:text-xs font-mono text-indigo-300">
+              <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-400 shrink-0" />
               <span>OWASP &amp; PCI-Aligned</span>
             </div>
 
             {/* Microservices Floating Badge */}
-            <div className="absolute -top-2 -right-2 sm:top-2 sm:right-2 z-20 bg-slate-900/90 backdrop-blur-md border border-purple-500/30 px-3 py-1.5 rounded-xl shadow-lg flex items-center space-x-2 text-xs font-mono text-purple-300">
-              <Terminal className="w-4 h-4 text-indigo-400" />
+            <div className="absolute top-0 right-0 sm:top-2 sm:right-2 z-20 bg-slate-900/90 backdrop-blur-md border border-purple-500/30 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl shadow-lg flex items-center space-x-1.5 sm:space-x-2 text-[10px] sm:text-xs font-mono text-purple-300">
+              <Terminal className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-indigo-400 shrink-0" />
               <span>Distributed Systems</span>
             </div>
           </div>

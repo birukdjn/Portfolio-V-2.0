@@ -12,6 +12,7 @@ import {
   Layers,
   CheckCircle2,
   Terminal,
+  Container,
 } from "lucide-react";
 
 const PLAYBOOK_TABS = [
@@ -120,6 +121,76 @@ const PLAYBOOK_TABS = [
       "Clear runbooks and health endpoints keep on-call escalations predictable and low-stress.",
     ],
   },
+  {
+    id: "data",
+    label: "Database & Caching Scale",
+    branch: "arch/data-layer",
+    icon: Database,
+    summary:
+      "High-throughput relational persistence and sub-10ms caching built on PostgreSQL, MySQL, and Redis—designed for ledger integrity, zero lock contention, and predictable latency.",
+    nodes: [
+      {
+        step: "01 · Schema Design",
+        title: "Normalized Core + Partitioning",
+        detail: "Strict relational integrity for financial balances with time-partitioned audit and log tables.",
+      },
+      {
+        step: "02 · Query Tuning",
+        title: "Composite Indexes & EXPLAIN",
+        detail: "Covering indexes, keyset pagination, and zero N+1 ORM queries across EF Core & Hibernate.",
+      },
+      {
+        step: "03 · Hot-Path Cache",
+        title: "Redis Cache-Aside & Locks",
+        detail: "Sub-10ms session, rate-limit, and config lookups with TTL jitter and distributed Redlock guards.",
+      },
+      {
+        step: "04 · Resilience",
+        title: "Read Replicas & Safe DDL",
+        detail: "Backward-compatible expand/contract migrations and read/write traffic splitting under load.",
+      },
+    ],
+    tradeoffs: [
+      "Keyset (cursor) pagination eliminates expensive OFFSET scans on multi-million-row transaction tables.",
+      "Expand/contract schema migrations enable zero-downtime blue-green backend deployments.",
+      "TTL jitter prevents thundering-herd cache stampedes when high-traffic keys expire.",
+    ],
+  },
+  {
+    id: "devops",
+    label: "Docker & Zero-Downtime CI/CD",
+    branch: "ops/delivery-pipeline",
+    icon: Container,
+    summary:
+      "Reproducible multi-stage container builds and automated CI/CD pipelines from pull request to production—enforcing security checks, health probes, and instant rollbacks.",
+    nodes: [
+      {
+        step: "01 · PR Gates",
+        title: "Lint, Unit & Contract Tests",
+        detail: "Automated GitHub Actions pipelines validating code quality, schema contracts, and core logic.",
+      },
+      {
+        step: "02 · Containers",
+        title: "Multi-Stage Docker Builds",
+        detail: "Lean Alpine/distroless runtime images for .NET, Spring Boot, Go, and Next.js with non-root users.",
+      },
+      {
+        step: "03 · Rollout",
+        title: "Blue-Green & Health Probes",
+        detail: "Automated readiness and liveness verification before shifting live traffic to new containers.",
+      },
+      {
+        step: "04 · Observability",
+        title: "Structured Logs & Tracing",
+        detail: "End-to-end correlation IDs, p95/p99 latency tracking, and actionable error alerting.",
+      },
+    ],
+    tradeoffs: [
+      "Multi-stage Docker builds cut production image sizes by 70%+ and shrink CVE attack surface.",
+      "Correlation IDs trace requests end-to-end across Next.js, .NET, Spring Boot, and Go workers.",
+      "Immutable tagged releases make rollbacks instantaneous if error rates or p99 latency spike.",
+    ],
+  },
 ];
 
 export default function Architecture() {
@@ -135,7 +206,7 @@ export default function Architecture() {
         <div className="absolute top-1/3 right-1/4 w-80 h-80 bg-indigo-600/10 rounded-full blur-3xl animate-float-slow" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10">
+      <div className="layout-container relative z-10 space-y-10">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 25 }}

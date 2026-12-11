@@ -12,7 +12,7 @@ export default function Experience() {
         <div className="absolute top-1/2 left-1/4 w-96 h-96 bg-indigo-600/10 rounded-full blur-3xl animate-float-slow" />
       </div>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="layout-container relative z-10">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -30,7 +30,7 @@ export default function Experience() {
         </motion.div>
 
         {/* Timeline Container */}
-        <div className="relative border-l-2 border-indigo-500/30 ml-3 sm:ml-8 lg:ml-12 space-y-8 sm:space-y-12 pl-5 sm:pl-10">
+        <div className="relative border-l-2 border-indigo-500/30 ml-4 xs:ml-5 sm:ml-8 lg:ml-12 space-y-8 sm:space-y-10 2xl:space-y-12 pl-6 xs:pl-7 sm:pl-10">
           {experiences.map((exp, index) => (
             <motion.div
               key={exp.title + exp.company}
@@ -41,7 +41,7 @@ export default function Experience() {
               className="relative group"
             >
               {/* Timeline Dot Icon */}
-              <div className="absolute -left-[28px] sm:-left-[47px] top-1 p-1.5 sm:p-2 bg-slate-900 border-2 border-indigo-500 rounded-full text-indigo-400 group-hover:bg-indigo-600 group-hover:text-white transition-all shadow-lg">
+              <div className="absolute -left-[41px] xs:-left-[45px] sm:-left-[57px] top-1 p-1.5 sm:p-2 bg-slate-900 border-2 border-indigo-500 rounded-full text-indigo-400 group-hover:bg-indigo-600 group-hover:text-white transition-all shadow-lg">
                 {exp.icon}
               </div>
 

@@ -83,7 +83,7 @@ export default function Contact() {
             initial={{ opacity: 0, y: 50, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 50, scale: 0.9 }}
-            className="fixed bottom-20 right-6 z-50 bg-slate-900 border border-indigo-500/40 text-indigo-300 px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-2 text-sm font-mono"
+            className="fixed bottom-16 right-4 left-4 sm:left-auto sm:bottom-20 sm:right-6 z-50 bg-slate-900 border border-indigo-500/40 text-indigo-300 px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-2 text-xs sm:text-sm font-mono"
           >
             <Check className="w-4 h-4 text-emerald-400" />
             <span>
@@ -100,7 +100,7 @@ export default function Contact() {
         <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-indigo-600/10 rounded-full blur-3xl animate-float-slow" />
       </div>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12">
+      <div className="layout-container relative z-10 space-y-12">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}

@@ -167,7 +167,7 @@ export default function ProjectsPage() {
         </div>
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
+      <div className="relative layout-container z-10">
         {/* Header Section */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
@@ -252,7 +252,7 @@ export default function ProjectsPage() {
             </button>
           </div>
         ) : (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-5 sm:gap-6 mb-16">
             {filteredProjects.map((project, index) => (
               <motion.div
                 key={project.title + index}
@@ -398,7 +398,7 @@ export default function ProjectsPage() {
             <ExternalLink className="w-4 h-4 relative" />
           </Link>
 
-          <div className="flex justify-center items-center space-x-8 mt-8 text-gray-400">
+          <div className="flex flex-wrap justify-center items-center gap-6 sm:gap-10 mt-8 text-gray-400">
             <div className="text-center">
               <div className="text-2xl font-bold text-indigo-400">{projects.length}+</div>
               <div className="text-sm">Active Repositories</div>

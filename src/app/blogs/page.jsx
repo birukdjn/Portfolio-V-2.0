@@ -67,7 +67,7 @@ export default function BlogsPage() {
         <div className="absolute inset-0 bg-[linear-gradient(rgba(99,102,241,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(99,102,241,0.03)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,black,transparent)]"></div>
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10 space-y-10">
+      <div className="relative layout-container z-10 space-y-10">
         {/* Navigation back */}
         <div className="flex justify-between items-center">
           <Link
@@ -145,7 +145,7 @@ export default function BlogsPage() {
           </p>
           <span className="text-[11px] font-mono text-slate-600">4 × 3 grid</span>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 2xl:gap-6">
           {filteredBlogs.slice(0, 12).map((blog, index) => (
             <motion.article
               key={blog.title}
@@ -248,14 +248,14 @@ export default function BlogsPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto"
+            className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
             onClick={() => setActiveArticle(null)}
           >
             <motion.div
               initial={{ scale: 0.95, y: 20 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.95, y: 20 }}
-              className="bg-slate-900 border border-indigo-500/30 rounded-2xl max-w-3xl w-full shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
+              className="bg-slate-900 border border-indigo-500/30 rounded-2xl max-w-3xl 2xl:max-w-4xl w-full shadow-2xl overflow-hidden max-h-[92dvh] flex flex-col"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Modal Cover Header */}

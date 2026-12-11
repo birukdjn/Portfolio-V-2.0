@@ -177,7 +177,7 @@ export default function Certificates() {
         </div>
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
+      <div className="relative layout-container z-10">
         {/* Header Section */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
@@ -500,7 +500,7 @@ export default function Certificates() {
           whileInView={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.4 }}
           viewport={{ once: true }}
-          className={`${viewMode === "grid" ? "grid md:grid-cols-2 lg:grid-cols-3 gap-6" : "space-y-4"} mb-12`}
+          className={`${viewMode === "grid" ? "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" : "space-y-4"} mb-12`}
         >
           {filteredCertificates.length === 0 ? (
             <div className="col-span-full text-center py-20">
@@ -753,14 +753,14 @@ export default function Certificates() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/80 backdrop-blur-xl z-50 flex items-center justify-center p-4"
+            className="fixed inset-0 bg-black/80 backdrop-blur-xl z-50 flex items-center justify-center p-3 sm:p-6"
             onClick={() => setSelectedCertificate(null)}
           >
             <motion.div
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className="bg-slate-900/95 backdrop-blur-xl border border-indigo-500/30 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto"
+              className="bg-slate-900/95 backdrop-blur-xl border border-indigo-500/30 rounded-2xl max-w-4xl 2xl:max-w-5xl w-full max-h-[92dvh] overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Modal Header */}

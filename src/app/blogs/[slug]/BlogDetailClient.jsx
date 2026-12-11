@@ -36,7 +36,7 @@ export default function BlogDetailClient({ blog, prevBlog, nextBlog }) {
   return (
     <main className="relative py-24 sm:py-28 bg-slate-950 text-white min-h-screen overflow-hidden">
       {/* Reading Progress Bar */}
-      <div className="fixed top-[72px] left-0 right-0 h-0.5 bg-slate-900 z-40">
+      <div className="fixed top-[64px] xs:top-[68px] sm:top-[72px] left-0 right-0 h-0.5 bg-slate-900 z-40">
         <div
           className="h-full bg-gradient-to-r from-indigo-500 to-purple-400 transition-[width] duration-75"
           style={{ width: `${progress}%` }}
@@ -50,7 +50,7 @@ export default function BlogDetailClient({ blog, prevBlog, nextBlog }) {
         <div className="absolute inset-0 bg-[linear-gradient(rgba(99,102,241,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(99,102,241,0.03)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,black,transparent)]"></div>
       </div>
 
-      <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 z-10 space-y-8">
+      <div className="relative max-w-4xl 2xl:max-w-5xl mx-auto px-3.5 xs:px-4 sm:px-6 lg:px-8 z-10 space-y-8">
         {/* Back Link */}
         <Link
           href="/blogs"

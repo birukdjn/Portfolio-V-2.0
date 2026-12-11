@@ -66,7 +66,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
+      <div className="relative layout-container z-10">
         {/* Main Footer Content */}
         <div className="py-12">
           {/* Header Section */}
@@ -121,7 +121,7 @@ export default function Footer() {
           </motion.div>
 
           {/* Links Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8 mb-10 sm:mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 2xl:gap-12 mb-10 sm:mb-12">
             {/* Quick Links */}
             <motion.div
               initial={{ opacity: 0, x: -20 }}
@@ -193,7 +193,7 @@ export default function Footer() {
                 <Terminal className="w-5 h-5 text-indigo-400" />
                 <span>Connect With Me</span>
               </h3>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 xs:grid-cols-2 gap-3">
                 {socialLinks.map((social, index) => (
                   <motion.a
                     key={social.name}
