@@ -3,7 +3,7 @@ import { Terminal, ArrowLeft, FolderGit2 } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <main className="min-h-[80vh] bg-slate-950 text-white flex items-center justify-center px-4 py-20">
+    <div className="min-h-[80vh] bg-slate-950 text-white flex items-center justify-center px-4 py-20">
       <div className="max-w-lg w-full bg-slate-900/90 border border-indigo-500/30 rounded-2xl overflow-hidden shadow-2xl">
         <div className="flex items-center space-x-2 px-4 py-3 bg-slate-950 border-b border-slate-800">
           <span className="w-3 h-3 rounded-full bg-red-500" />
@@ -49,6 +49,6 @@ export default function NotFound() {
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import blogs from "../Data/blogsData";
 import MarkdownRenderer from "../Components/MarkdownRenderer";
+import SectionHeader from "../Components/SectionHeader";
 
 const latestBlogs = [...blogs]
   .sort((a, b) => new Date(b.date) - new Date(a.date))
@@ -48,7 +49,7 @@ export default function Blogs() {
   return (
     <section
       id="blogs"
-      className="relative py-14 sm:py-20 bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-950 text-white overflow-hidden"
+      className="section-shell bg-gradient-to-br from-slate-950 via-indigo-950/80 to-slate-950 text-white"
     >
       {/* Background Orbs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -58,24 +59,13 @@ export default function Blogs() {
       </div>
 
       <div className="relative layout-container z-10">
-        {/* Header Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mb-10 sm:mb-16"
-        >
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-white mb-2 sm:mb-3">
-            Engineering{" "}
-            <span className="bg-gradient-to-r from-indigo-400 to-purple-300 bg-clip-text text-transparent">
-              Articles &amp; Insights
-            </span>
-          </h2>
-          <p className="text-sm sm:text-base text-gray-300 max-w-xl mx-auto px-2">
-            Technical write-ups on .NET 10 microservices, Docker containerization, Redis edge caching, OWASP security, and system architecture.
-          </p>
-        </motion.div>
+        <SectionHeader
+          eyebrow="Technical Writing & Architecture Notes"
+          icon={BookOpen}
+          title="Engineering"
+          highlight="Articles & Insights"
+          subtitle="Deep dives on .NET 10 microservices, Spring Boot, PostgreSQL tuning, Docker containerization, Redis caching, and OWASP security."
+        />
 
         {/* Blogs Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mb-10 sm:mb-12">

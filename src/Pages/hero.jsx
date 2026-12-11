@@ -10,7 +10,6 @@ import {
   Globe,
   Terminal,
   ShieldCheck,
-  Clock,
   CalendarCheck,
   Sparkles,
   CheckCircle2,
@@ -55,40 +54,30 @@ export default function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: "easeOut" }}
         >
-          {/* Availability & Timezone Badges */}
+          {/* Availability & Role Status Bar */}
           <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2">
             <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-slate-900/90 border border-emerald-500/30 text-emerald-400 text-xs sm:text-sm font-mono shadow-sm"
+              transition={{ duration: 0.45, delay: 0.1 }}
+              className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-emerald-500/30 text-emerald-400 text-xs font-mono shadow-sm"
             >
-              <span className="relative flex h-2.5 w-2.5">
+              <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
               </span>
               <Globe className="w-3.5 h-3.5 text-emerald-400" />
               <span>Available for Global Remote Roles</span>
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: 0.12 }}
-              className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-purple-950/80 border border-purple-500/30 text-purple-200 text-xs font-mono"
+              transition={{ duration: 0.45, delay: 0.14 }}
+              className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-indigo-950/70 border border-indigo-500/30 text-indigo-200 text-xs font-mono"
             >
-              <Sparkles className="w-3.5 h-3.5 text-purple-400" />
-              <span>{siteConfig.role} @ Arifpay</span>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: 0.15 }}
-              className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-indigo-950/80 border border-indigo-500/30 text-indigo-300 text-xs font-mono"
-            >
-              <Clock className="w-3.5 h-3.5 text-indigo-400" />
-              <span>UTC+3 (EU &amp; US East Overlap)</span>
+              <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
+              <span>{siteConfig.role} @ Arifpay · UTC+3</span>
             </motion.div>
           </div>
 
@@ -105,7 +94,7 @@ export default function HeroSection() {
             </motion.div>
 
             <motion.h1
-              className="text-3xl xs:text-4xl md:text-5xl lg:text-6xl 2xl:text-7xl font-black tracking-tight leading-tight"
+              className="text-xl min-[241px]:text-3xl xs:text-4xl md:text-5xl lg:text-6xl 2xl:text-7xl font-black tracking-tight leading-tight"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
@@ -241,7 +230,7 @@ export default function HeroSection() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
-          <div className="relative w-52 h-52 xs:w-60 xs:h-60 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-96 lg:h-96 2xl:w-[440px] 2xl:h-[440px] 3xl:w-[500px] 3xl:h-[500px] max-w-[76vw] max-h-[76vw]">
+          <div className="relative w-28 h-28 min-[241px]:w-52 min-[241px]:h-52 xs:w-60 xs:h-60 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-96 lg:h-96 2xl:w-[440px] 2xl:h-[440px] 3xl:w-[500px] 3xl:h-[500px] max-w-[76vw] max-h-[76vw]">
             <div className="absolute inset-0 bg-gradient-to-br from-indigo-600/30 to-purple-600/30 rounded-full blur-2xl animate-pulse-slow"></div>
 
             {/* Orbiting Rings */}
@@ -270,13 +259,13 @@ export default function HeroSection() {
             </div>
 
             {/* Architecture Floating Badge */}
-            <div className="absolute bottom-0 left-0 sm:bottom-2 sm:left-2 z-20 bg-slate-900/90 backdrop-blur-md border border-indigo-500/30 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl shadow-lg flex items-center space-x-1.5 sm:space-x-2 text-[10px] sm:text-xs font-mono text-indigo-300">
+            <div className="watch-hide absolute bottom-0 left-0 sm:bottom-2 sm:left-2 z-20 bg-slate-900/90 backdrop-blur-md border border-indigo-500/30 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl shadow-lg flex items-center space-x-1.5 sm:space-x-2 text-[10px] sm:text-xs font-mono text-indigo-300">
               <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-400 shrink-0" />
               <span>OWASP &amp; PCI-Aligned</span>
             </div>
 
             {/* Microservices Floating Badge */}
-            <div className="absolute top-0 right-0 sm:top-2 sm:right-2 z-20 bg-slate-900/90 backdrop-blur-md border border-purple-500/30 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl shadow-lg flex items-center space-x-1.5 sm:space-x-2 text-[10px] sm:text-xs font-mono text-purple-300">
+            <div className="watch-hide absolute top-0 right-0 sm:top-2 sm:right-2 z-20 bg-slate-900/90 backdrop-blur-md border border-purple-500/30 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl shadow-lg flex items-center space-x-1.5 sm:space-x-2 text-[10px] sm:text-xs font-mono text-purple-300">
               <Terminal className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-indigo-400 shrink-0" />
               <span>Distributed Systems</span>
             </div>

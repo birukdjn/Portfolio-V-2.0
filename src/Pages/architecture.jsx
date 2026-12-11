@@ -15,6 +15,8 @@ import {
   Container,
 } from "lucide-react";
 
+import SectionHeader from "../Components/SectionHeader";
+
 const PLAYBOOK_TABS = [
   {
     id: "payments",
@@ -200,38 +202,23 @@ export default function Architecture() {
   return (
     <section
       id="architecture"
-      className="relative w-full py-14 sm:py-20 bg-gradient-to-br from-slate-950 via-indigo-950/60 to-slate-950 text-white overflow-hidden"
+      className="section-shell bg-gradient-to-br from-slate-950 via-indigo-950/60 to-slate-950 text-white"
     >
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-1/3 right-1/4 w-80 h-80 bg-indigo-600/10 rounded-full blur-3xl animate-float-slow" />
       </div>
 
-      <div className="layout-container relative z-10 space-y-10">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-          className="text-center space-y-3"
-        >
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-indigo-950/80 border border-indigo-500/30 text-indigo-300 text-xs font-mono">
-            <Network className="w-3.5 h-3.5 text-indigo-400" />
-            <span>System Design &amp; Leadership Blueprint</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white">
-            Architecture{" "}
-            <span className="bg-gradient-to-r from-indigo-400 to-purple-300 bg-clip-text text-transparent">
-              &amp; Engineering Playbook
-            </span>
-          </h2>
-          <p className="text-sm sm:text-base text-slate-400 max-w-2xl mx-auto px-2">
-            How I architect resilient payment pipelines, choose backend runtimes, and lead remote engineering delivery.
-          </p>
-        </motion.div>
+      <div className="layout-container relative z-10 space-y-8 sm:space-y-10">
+        <SectionHeader
+          eyebrow="System Design & Leadership Blueprint"
+          icon={Network}
+          title="Architecture"
+          highlight="& Engineering Playbook"
+          subtitle="How I architect resilient payment pipelines, choose backend runtimes, tune databases, and ship zero-downtime systems."
+        />
 
-        {/* Interactive Tabs */}
-        <div className="flex flex-wrap justify-center gap-2 sm:gap-3">
+        {/* Interactive Tabs with Sliding Active Pill */}
+        <div className="flex flex-wrap justify-center gap-2 sm:gap-2.5">
           {PLAYBOOK_TABS.map((tab) => {
             const Icon = tab.icon;
             const isActive = tab.id === activeTab.id;
@@ -240,12 +227,19 @@ export default function Architecture() {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTabId(tab.id)}
-                className={`inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono border transition-all cursor-pointer ${
+                className={`relative inline-flex items-center space-x-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono border transition-colors cursor-pointer ${
                   isActive
-                    ? "bg-indigo-600/20 border-indigo-400 text-white shadow-lg shadow-indigo-600/15"
+                    ? "border-indigo-400/70 text-white shadow-lg shadow-indigo-600/15"
                     : "bg-slate-900/80 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700"
                 }`}
               >
+                {isActive && (
+                  <motion.span
+                    layoutId="arch-tab-pill"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 rounded-xl bg-indigo-600/20 -z-10"
+                  />
+                )}
                 <Icon className={`w-4 h-4 ${isActive ? "text-indigo-400" : "text-slate-500"}`} />
                 <span>{tab.label}</span>
               </button>
@@ -259,7 +253,7 @@ export default function Architecture() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.25 }}
-          className="bg-slate-900/85 backdrop-blur-xl border border-indigo-500/25 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-8"
+          className="glass-card border-indigo-500/25 rounded-2xl p-5 sm:p-8 space-y-8"
         >
           {/* Top Bar */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-800">

@@ -34,7 +34,7 @@ export default function BlogDetailClient({ blog, prevBlog, nextBlog }) {
   };
 
   return (
-    <main className="relative py-24 sm:py-28 bg-slate-950 text-white min-h-screen overflow-hidden">
+    <div className="relative py-14 sm:py-20 bg-slate-950 text-white min-h-screen overflow-hidden">
       {/* Reading Progress Bar */}
       <div className="fixed top-[64px] xs:top-[68px] sm:top-[72px] left-0 right-0 h-0.5 bg-slate-900 z-40">
         <div
@@ -181,6 +181,6 @@ export default function BlogDetailClient({ blog, prevBlog, nextBlog }) {
           </div>
         )}
       </div>
-    </main>
+    </div>
   );
 }

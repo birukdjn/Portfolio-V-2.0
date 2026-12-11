@@ -20,6 +20,7 @@ import {
   UserCheck
 } from "lucide-react";
 import { GithubIcon } from "../Components/BrandIcons";
+import SectionHeader from "../Components/SectionHeader";
 
 export default function Projects() {
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -56,30 +57,24 @@ export default function Projects() {
   });
 
   return (
-    <section id="projects" className="relative w-full py-16 sm:py-20 bg-slate-950 text-white overflow-hidden">
+    <section id="projects" className="section-shell bg-slate-950 text-white">
       {/* Subtle Ambient Blur */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-1/3 left-1/3 w-72 sm:w-96 h-72 sm:h-96 bg-indigo-600/10 rounded-full blur-3xl animate-float-slow" />
       </div>
 
       <div className="layout-container relative z-10 space-y-8 sm:space-y-12">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center space-y-3"
-        >
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
-            Featured <span className="bg-gradient-to-r from-indigo-400 to-purple-300 bg-clip-text text-transparent">Projects</span>
-          </h2>
-          <p className="text-sm sm:text-base text-slate-400 max-w-2xl mx-auto px-2">
-            Production software systems, enterprise microservices, and high-impact full-stack solutions engineered for scale and reliability.
-          </p>
+        <div>
+          <SectionHeader
+            eyebrow="Production Systems & Case Studies"
+            icon={Layers}
+            title="Featured"
+            highlight="Projects"
+            subtitle="Production software systems, enterprise microservices, and high-impact full-stack solutions engineered for scale and reliability."
+          />
 
           {/* Search Bar & Filter Controls */}
-          <div className="max-w-xl mx-auto space-y-3 pt-2 w-full">
+          <div className="max-w-2xl mx-auto space-y-3 -mt-4 w-full">
             {/* Live Search Input */}
             <div className="relative">
               <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -88,10 +83,12 @@ export default function Projects() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search by tech, keyword, or role (C#, Payment, Docker)..."
-                className="w-full pl-10 pr-9 py-2.5 bg-slate-900 border border-slate-800 focus:border-indigo-500 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none transition-colors"
+                aria-label="Search featured projects"
+                className="w-full pl-10 pr-9 py-2.5 bg-slate-900/90 border border-slate-800 focus:border-indigo-500 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none transition-colors"
               />
               {searchQuery && (
                 <button
+                  type="button"
                   onClick={() => setSearchQuery("")}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
                   aria-label="Clear search query"
@@ -101,13 +98,14 @@ export default function Projects() {
               )}
             </div>
 
-            {/* Filter Pills */}
-            <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
+            {/* Filter Pills & Result Count */}
+            <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
               {categories.map((cat) => (
                 <button
                   key={cat}
+                  type="button"
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-3 sm:px-4 py-1 sm:py-1.5 rounded-full text-xs font-mono transition-all ${
+                  className={`px-3 sm:px-4 py-1 sm:py-1.5 rounded-full text-xs font-mono transition-all cursor-pointer ${
                     selectedCategory === cat
                       ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/30"
                       : "bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-700"
@@ -117,8 +115,12 @@ export default function Projects() {
                 </button>
               ))}
             </div>
+
+            <div className="text-center text-[11px] font-mono text-slate-500">
+              Showing {filteredProjects.length} of {manualProjects.length} featured systems
+            </div>
           </div>
-        </motion.div>
+        </div>
 
         {/* Empty State */}
         {filteredProjects.length === 0 && (
@@ -245,7 +247,7 @@ export default function Projects() {
                 </div>
 
                 {/* Action Buttons */}
-                <div className="grid grid-cols-2 gap-3 pt-1">
+                <div className="grid grid-cols-1 xs:grid-cols-2 gap-3 pt-1">
                   {project.repoUrl ? (
                     <a
                       href={project.repoUrl}

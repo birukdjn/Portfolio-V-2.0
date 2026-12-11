@@ -22,7 +22,8 @@ export default function RootClient({ children }) {
 
     const prefersReducedMotion =
       typeof window !== "undefined" &&
-      window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+      (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ||
+        window.innerWidth <= 260);
 
     const played = sessionStorage.getItem("introPlayed");
     if (!played && !prefersReducedMotion) {
@@ -61,7 +62,9 @@ export default function RootClient({ children }) {
 
       <Suspense fallback={<div className="min-h-screen bg-slate-950" />}>
         <Navbar onOpenCommandPalette={() => setPaletteOpen(true)} />
-        <main className="pt-20">{children}</main>
+        <main id="main-content" className="pt-[60px] xs:pt-[64px] sm:pt-[72px]">
+          {children}
+        </main>
         <Footer />
         <ScrollToTop />
         <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />

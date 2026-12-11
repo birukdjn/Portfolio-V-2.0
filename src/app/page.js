@@ -9,7 +9,7 @@ import Contact from "../Pages/contact";
 
 export default function Home() {
   return (
-    <main id="main-content" className="min-h-screen transition-colors duration-300">
+    <div className="min-h-screen transition-colors duration-300">
       <Hero />
       <About />
       <Skills />
@@ -18,6 +18,6 @@ export default function Home() {
       <Experience />
       <Blogs />
       <Contact />
-    </main>
+    </div>
   );
 }

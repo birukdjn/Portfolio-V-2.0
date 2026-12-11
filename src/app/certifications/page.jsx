@@ -200,7 +200,7 @@ export default function Certificates() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
           viewport={{ once: true }}
-          className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8"
+          className="grid grid-cols-1 min-[210px]:grid-cols-2 lg:grid-cols-4 gap-4 mb-8"
         >
           {[
             { label: "Total Certifications", value: stats.total, icon: Award, color: "indigo" },
@@ -831,7 +831,7 @@ export default function Certificates() {
                       </p>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 xs:grid-cols-2 gap-4">
                       <div className="space-y-1">
                         <div className="text-sm text-gray-400">Issuer</div>
                         <div className="text-white font-medium">{selectedCertificate.issuer}</div>
@@ -872,7 +872,7 @@ export default function Certificates() {
                         <GitPullRequest className="w-4 h-4 text-blue-400" />
                         <span>Git Stats</span>
                       </h4>
-                      <div className="grid grid-cols-2 gap-4 text-sm">
+                      <div className="grid grid-cols-1 xs:grid-cols-2 gap-4 text-sm">
                         <div className="flex items-center justify-between">
                           <span className="text-gray-400">Branch</span>
                           <span className="text-indigo-300 font-mono">{selectedCertificate.branch}</span>

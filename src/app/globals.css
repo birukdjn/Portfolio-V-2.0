@@ -81,6 +81,38 @@ body {
   @apply w-full max-w-7xl 2xl:max-w-[1480px] 3xl:max-w-[1720px] mx-auto px-3.5 xs:px-4 sm:px-6 lg:px-8 xl:px-10;
 }
 
+@utility glass-card {
+  @apply bg-slate-900/75 backdrop-blur-xl border border-slate-800/90 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04),0_12px_32px_-12px_rgba(0,0,0,0.6)] transition-all duration-300;
+}
+
+@utility section-shell {
+  @apply relative w-full py-16 sm:py-20 lg:py-24 border-t border-slate-800/70 overflow-hidden;
+}
+
+/* Accessible Focus & Dark Scrollbar Polish */
+*:focus-visible {
+  outline: 2px solid rgba(88, 166, 255, 0.75);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d1117;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #30363d;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #484f58;
+}
+
 code,
 kbd,
 samp,
@@ -173,4 +205,58 @@ pre {
 
 .animate-pulse-slow {
   animation: pulse-slow 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow,
+  .animate-float-medium,
+  .animate-float-fast,
+  .animate-grid-flow,
+  .animate-gradient-x,
+  .animate-pulse-slow {
+    animation: none;
+  }
+}
+
+/* =============================================
+ * Smartwatch Mode (Apple Watch Series 6: 40mm 162px / 44mm 184px)
+ * ============================================= */
+@media (max-width: 240px) {
+  html {
+    font-size: 12.5px;
+  }
+
+  body {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .layout-container {
+    padding-left: max(0.5rem, env(safe-area-inset-left));
+    padding-right: max(0.5rem, env(safe-area-inset-right));
+  }
+
+  .section-shell {
+    padding-top: 1.75rem;
+    padding-bottom: 1.75rem;
+  }
+
+  .glass-card {
+    padding: 0.75rem;
+    border-radius: 0.75rem;
+  }
+
+  .animate-float-slow,
+  .animate-float-medium,
+  .animate-float-fast,
+  .animate-grid-flow {
+    display: none;
+  }
+
+  .watch-hide {
+    display: none !important;
+  }
 }

@@ -42,6 +42,7 @@ const NavLink = ({ href, children, mobile = false, onClick, activeSection, pathn
 
 export default function Navbar({ onOpenCommandPalette }) {
   const [activeSection, setActiveSection] = useState("home");
+  const [scrolled, setScrolled] = useState(false);
   const [openForPath, setOpenForPath] = useState(null);
   const [time, setTime] = useState("");
   const pathname = usePathname();
@@ -70,11 +71,13 @@ export default function Navbar({ onOpenCommandPalette }) {
 
   useEffect(() => {
     const handleScroll = () => {
+      setScrolled(window.scrollY > 16);
       const sections = [
         "home",
         "about",
         "skills",
         "projects",
+        "architecture",
         "experience",
         "blogs",
         "contact",
@@ -111,7 +114,13 @@ export default function Navbar({ onOpenCommandPalette }) {
   }, [open]);
 
   return (
-    <nav className="w-full bg-slate-900/95 backdrop-blur-md fixed top-0 left-0 z-50 shadow-lg border-b border-slate-800">
+    <nav
+      className={`w-full fixed top-0 left-0 z-50 transition-all duration-300 border-b ${
+        scrolled
+          ? "bg-slate-950/90 backdrop-blur-xl border-slate-800 shadow-2xl shadow-black/40"
+          : "bg-slate-900/80 backdrop-blur-md border-slate-800/60 shadow-lg"
+      }`}
+    >
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:bg-indigo-600 focus:text-white focus:rounded-md focus:font-mono focus:text-xs"
@@ -121,18 +130,18 @@ export default function Navbar({ onOpenCommandPalette }) {
       <div className="layout-container py-3 sm:py-3.5 flex justify-between items-center gap-2">
         {/* Logo and Main Nav */}
         <div className="flex items-center space-x-4 xl:space-x-6 min-w-0">
-          <Link href="/" className="flex items-center space-x-2.5 xs:space-x-3 text-white hover:opacity-90 transition-opacity shrink-0">
+          <Link href="/" className="flex items-center space-x-2 xs:space-x-3 text-white hover:opacity-90 transition-opacity shrink-0">
             <Image
               src="/logo.png"
               alt="Birukdjn Logo"
               width={44}
               height={44}
-              className="h-9 w-9 xs:h-10 xs:w-10 sm:h-11 sm:w-11 rounded-lg shrink-0"
+              className="h-7 w-7 min-[241px]:h-9 min-[241px]:w-9 xs:h-10 xs:w-10 sm:h-11 sm:w-11 rounded-lg shrink-0"
               quality={100}
               priority
             />
             <div className="flex flex-col min-w-0">
-              <span className="font-bold text-lg xs:text-xl bg-gradient-to-r from-indigo-400 to-purple-300 bg-clip-text text-transparent leading-none">
+              <span className="font-bold text-sm min-[241px]:text-lg xs:text-xl bg-gradient-to-r from-indigo-400 to-purple-300 bg-clip-text text-transparent leading-none">
                 Birukdjn
               </span>
               {time && (
@@ -163,7 +172,7 @@ export default function Navbar({ onOpenCommandPalette }) {
             <button
               type="button"
               onClick={onOpenCommandPalette}
-              className="flex items-center space-x-1.5 sm:space-x-2 bg-slate-950/80 hover:bg-slate-800 border border-slate-700 hover:border-indigo-500/50 text-slate-300 hover:text-white px-2 sm:px-2.5 py-1.5 rounded-md transition-colors text-xs font-mono"
+              className="watch-hide flex items-center space-x-1.5 sm:space-x-2 bg-slate-950/80 hover:bg-slate-800 border border-slate-700 hover:border-indigo-500/50 text-slate-300 hover:text-white px-2 sm:px-2.5 py-1.5 rounded-md transition-colors text-xs font-mono"
               aria-label="Open command palette"
               title="Quick navigation (Ctrl/Cmd + K)"
             >

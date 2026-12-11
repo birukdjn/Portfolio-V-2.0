@@ -59,7 +59,7 @@ export default function BlogsPage() {
   };
 
   return (
-    <main className="relative py-24 sm:py-28 bg-slate-950 text-white min-h-screen overflow-hidden">
+    <div className="relative py-16 sm:py-24 bg-slate-950 text-white min-h-screen overflow-hidden">
       {/* Background Orbs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-20 left-10 w-64 h-64 bg-gradient-to-r from-indigo-600/15 to-purple-600/15 rounded-full blur-3xl animate-float-slow"></div>
@@ -330,6 +330,6 @@ export default function BlogsPage() {
           </motion.div>
         )}
       </AnimatePresence>
-    </main>
+    </div>
   );
 }

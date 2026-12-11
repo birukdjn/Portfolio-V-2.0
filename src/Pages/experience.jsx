@@ -2,32 +2,25 @@
 
 import { motion } from "framer-motion";
 import experiences from "../Data/experienceData";
-import { GitBranch, GitCommit, MapPin, Calendar, Building2, CheckCircle2 } from "lucide-react";
+import { GitBranch, MapPin, Calendar, Building2, CheckCircle2, Briefcase } from "lucide-react";
+import SectionHeader from "../Components/SectionHeader";
 
 export default function Experience() {
   return (
-    <section id="experience" className="relative w-full py-14 sm:py-20 bg-slate-950 text-white overflow-hidden">
+    <section id="experience" className="section-shell bg-slate-950 text-white">
       {/* Background Gradients */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-1/2 left-1/4 w-96 h-96 bg-indigo-600/10 rounded-full blur-3xl animate-float-slow" />
       </div>
 
       <div className="layout-container relative z-10">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mb-10 sm:mb-16 space-y-2 sm:space-y-3"
-        >
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white">
-            Work <span className="bg-gradient-to-r from-indigo-400 to-purple-300 bg-clip-text text-transparent">Experience</span>
-          </h2>
-          <p className="text-sm sm:text-base text-slate-400 max-w-xl mx-auto px-2">
-            Track record in software engineering, payment integrations, backend microservices, and enterprise applications.
-          </p>
-        </motion.div>
+        <SectionHeader
+          eyebrow="Career Progression"
+          icon={Briefcase}
+          title="Work"
+          highlight="Experience"
+          subtitle="Track record across technical leadership, payment gateways, polyglot backend microservices, and full-stack product delivery."
+        />
 
         {/* Timeline Container */}
         <div className="relative border-l-2 border-indigo-500/30 ml-4 xs:ml-5 sm:ml-8 lg:ml-12 space-y-8 sm:space-y-10 2xl:space-y-12 pl-6 xs:pl-7 sm:pl-10">

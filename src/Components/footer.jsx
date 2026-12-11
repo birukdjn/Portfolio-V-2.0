@@ -94,7 +94,7 @@ export default function Footer() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
             viewport={{ once: true }}
-            className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 mb-10 sm:mb-12"
+            className="grid grid-cols-1 min-[210px]:grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6 mb-10 sm:mb-12"
           >
             {stats.map((stat, index) => (
               <motion.div
@@ -134,7 +134,7 @@ export default function Footer() {
                 <GitPullRequest className="w-5 h-5 text-indigo-400" />
                 <span>Quick Links</span>
               </h3>
-              <ul className="grid grid-cols-2 gap-x-4 gap-y-2">
+              <ul className="grid grid-cols-1 min-[210px]:grid-cols-2 gap-x-4 gap-y-2">
                 {quickLinks.map((link, index) => (
                   <motion.li
                     key={link.name}
@@ -160,7 +160,7 @@ export default function Footer() {
               </ul>
 
               <div className="bg-slate-800/40 backdrop-blur-xl border border-indigo-500/20 rounded-xl p-4 hover:border-indigo-400/50 transition-all duration-250">
-                <ul className="grid grid-cols-2 gap-3">
+                <ul className="grid grid-cols-1 min-[210px]:grid-cols-2 gap-3">
                   <li className="flex items-center space-x-2 text-xs">
                     <Code className="w-4 h-4 text-green-400 shrink-0" />
                     <span className="text-gray-300 font-mono">08:30 - 17:00</span>

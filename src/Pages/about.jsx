@@ -22,6 +22,7 @@ import {
   Layers,
   Lock
 } from "lucide-react";
+import SectionHeader from "../Components/SectionHeader";
 
 const EyeIcon = () => (
   <svg 
@@ -200,7 +201,7 @@ export default function About() {
   ];
 
   return (
-    <section id="about" className="relative w-full py-14 sm:py-20 bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-950 text-white overflow-hidden">
+    <section id="about" className="section-shell bg-gradient-to-br from-slate-950 via-indigo-950/80 to-slate-950 text-white">
       {/* Ambient Grid Pattern */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-1/4 right-1/4 w-72 h-72 bg-indigo-600/10 rounded-full blur-3xl animate-float-slow" />
@@ -209,21 +210,13 @@ export default function About() {
       </div>
 
       <div className="layout-container relative z-10">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mb-10 sm:mb-16 space-y-2 sm:space-y-3"
-        >
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-white">
-            About <span className="bg-gradient-to-r from-indigo-400 to-purple-300 bg-clip-text text-transparent">Me</span>
-          </h2>
-          <p className="text-sm sm:text-base text-slate-300 max-w-xl mx-auto px-2">
-            Software engineer focused on enterprise backend microservices, payment processing engines, and high-performance full-stack applications.
-          </p>
-        </motion.div>
+        <SectionHeader
+          eyebrow="Developer Profile & Standards"
+          icon={User}
+          title="About"
+          highlight="Me"
+          subtitle="Tech Lead & Senior Software Engineer focused on payment processing engines, backend microservices, and high-performance full-stack platforms."
+        />
 
         {/* Content Grid */}
         <div className="grid lg:grid-cols-2 gap-8 2xl:gap-12 items-start">
