@@ -7,11 +7,11 @@ import { Cpu, ShieldCheck, Database, Cloud, Code2, CheckCircle2, Sparkles } from
 export default function Skills() {
   const getCategoryIcon = (category) => {
     switch (category) {
-      case "Backend & APIs":
+      case "Backend & Architecture":
         return <ShieldCheck className="w-5 h-5 text-indigo-400" />;
       case "Frontend & Web Apps":
         return <Code2 className="w-5 h-5 text-indigo-400" />;
-      case "Databases & Storage":
+      case "Databases & Caching":
         return <Database className="w-5 h-5 text-indigo-400" />;
       case "Cloud, DevOps & Security":
         return <Cloud className="w-5 h-5 text-indigo-400" />;
@@ -40,7 +40,7 @@ export default function Skills() {
             Technical <span className="bg-gradient-to-r from-indigo-400 to-purple-300 bg-clip-text text-transparent">Proficiency</span>
           </h2>
           <p className="text-sm sm:text-base text-slate-400 max-w-xl mx-auto px-2">
-            Comprehensive tech stack specializing in .NET Core backend systems, RESTful microservices, React/Next.js, and cloud infrastructure.
+            Core engineering stack centered on Spring Boot, .NET, Go, and Node.js backends with PostgreSQL/MySQL, React/Next.js frontends, and Docker.
           </p>
         </motion.div>
 

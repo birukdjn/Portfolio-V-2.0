@@ -1,9 +1,11 @@
+import { siteConfig } from "../Data/siteConfig";
+
 export default function manifest() {
   return {
-    name: "Biruk Dejene — Software Engineer",
+    name: `${siteConfig.name} — ${siteConfig.role}`,
     short_name: "Birukdjn",
     description:
-      "Software Engineer specializing in .NET Core, C#, React, Next.js, and secure Payment Gateway Integrations.",
+      "Tech Lead & Senior Software Engineer specializing in Spring Boot, .NET, Go, Node.js, PostgreSQL, MySQL, React, Next.js, and Docker.",
     start_url: "/",
     display: "standalone",
     background_color: "#0d1117",

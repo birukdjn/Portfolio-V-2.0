@@ -76,10 +76,10 @@ export default function About() {
       id: 1,
       icon: Calendar,
       label: "Experience",
-      value: "2+ Years",
+      value: "2.5+ Years",
       branch: "main",
-      commits: "1.2k+ Commits",
-      description: "Production software engineering",
+      commits: "1.5k+ Commits",
+      description: "Production & freelance engineering",
       linkto: "#experience",
       goto: (
         <span className="text-indigo-400 font-semibold"><EyeIcon />Experience</span>
@@ -213,7 +213,7 @@ export default function About() {
                 </div>
                 
                 <p className="text-sm sm:text-base leading-relaxed text-slate-300">
-                  I hold a <strong className="text-white">BSc in Computer Science with Distinction</strong> (CGPA 3.51/4.00) from Hawassa University. Currently, I serve as a <strong className="text-white">Software Engineer at Arifpay Financial Technologies</strong>, where I design and maintain critical payment gateway engines, merchant backoffice microservices, and automated subscription billing systems using ASP.NET Core and PostgreSQL.
+                  I hold a <strong className="text-white">BSc in Computer Science with Distinction</strong> (CGPA 3.51/4.00, June 2024) from Hawassa University. After graduating, I spent a year delivering freelance full-stack systems for local clients, then joined Addis Systems Integration (3-month internship through Full Stack Developer until April 2026). In May 2026, I joined <strong className="text-white">Arifpay Financial Technologies</strong> as a .NET Developer, was promoted to <strong className="text-white">Senior Software Engineer</strong> in October 2026, and became <strong className="text-white">Tech Lead</strong> in January 2027.
                 </p>
 
                 <div className="space-y-3 pt-2">
@@ -224,7 +224,7 @@ export default function About() {
                     <div>
                       <h4 className="text-sm font-bold text-white">Target Roles &amp; Focus</h4>
                       <p className="text-xs sm:text-sm text-slate-400">
-                        Full Stack Engineer, Backend (.NET / C#), API / Microservices Engineer, and Payment Systems Engineer — open to joining teams in any timezone.
+                        Tech Lead, Senior Full Stack &amp; Backend Engineer (Spring Boot, .NET, Go, Node.js), Microservices &amp; Payment Systems Architect — open to global teams across timezones.
                       </p>
                     </div>
                   </div>

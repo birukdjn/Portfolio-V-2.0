@@ -1,7 +1,8 @@
 import "./globals.css";
-import RootClient from "../Components/RootClient"; 
+import RootClient from "../Components/RootClient";
 import { Suspense } from "react";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import { siteConfig } from "../Data/siteConfig";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -22,32 +23,33 @@ export const viewport = {
 };
 
 export const metadata = {
-  metadataBase: new URL("https://birukdjn.vercel.app"),
+  metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: "Biruk Dejene | Software Engineer & Payment Systems Developer",
-    template: "%s | Biruk Dejene",
+    default: `${siteConfig.name} | ${siteConfig.role} & Payment Systems Architect`,
+    template: `%s | ${siteConfig.name}`,
   },
-  description: "Software Engineer specializing in .NET Core, C#, ASP.NET, React 19, Next.js 16, microservices, and secure Payment Gateway Integrations. Open for international remote opportunities.",
+  description:
+    "Tech Lead & Senior Software Engineer at Arifpay Financial Technologies. Specializing in Spring Boot, .NET, Go, Node.js, PostgreSQL, MySQL, React, Next.js, Docker, and Payment Gateway systems.",
   keywords: [
     "Biruk Dejene",
-    "Software Engineer Ethiopia",
+    "Tech Lead",
+    "Senior Software Engineer Ethiopia",
     "Full Stack Engineer",
-    "Senior Software Engineer",
+    "Spring Boot Developer",
     ".NET Core Engineer",
-    "C# Developer",
-    "ASP.NET Core Web API",
+    "Go Developer",
+    "Node.js Developer",
     "Payment Gateway Engineer",
     "React 19 Developer",
     "Next.js Developer",
-    "Microservices Developer",
+    "Microservices Architecture",
     "PostgreSQL",
     "MySQL Developer",
-    "Docker Kubernetes",
-    "Spring Boot Developer"
+    "Docker",
   ],
-  authors: [{ name: "Biruk Dejene", url: "https://github.com/birukdjn" }],
-  creator: "Biruk Dejene",
-  publisher: "Biruk Dejene",
+  authors: [{ name: siteConfig.name, url: siteConfig.social.github }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
   formatDetection: {
     email: false,
     address: false,
@@ -59,23 +61,25 @@ export const metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://birukdjn.vercel.app",
-    siteName: "Biruk Dejene Portfolio",
-    title: "Biruk Dejene | Software Engineer & Payment Systems Developer",
-    description: "Software Engineer building scalable web applications, enterprise .NET microservices, and secure payment processing engines. Open for international remote roles.",
+    url: siteConfig.siteUrl,
+    siteName: `${siteConfig.name} Portfolio`,
+    title: `${siteConfig.name} | ${siteConfig.role} & Payment Systems Architect`,
+    description:
+      "Senior Software Engineer building scalable web platforms, enterprise .NET microservices, and secure payment processing engines. Open for global engineering collaborations.",
     images: [
       {
         url: "/logo.png",
         width: 512,
         height: 512,
-        alt: "Biruk Dejene - Software Engineer Portfolio",
+        alt: `${siteConfig.name} - ${siteConfig.role} Portfolio`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Biruk Dejene | Software Engineer & Payment Gateway Specialist",
-    description: "Software Engineer building enterprise .NET backend APIs, React/Next.js frontends, and payment solutions. Available for remote roles.",
+    title: `${siteConfig.name} | ${siteConfig.role} & Payment Gateway Specialist`,
+    description:
+      "Senior Software Engineer building enterprise .NET backend APIs, React/Next.js frontends, and payment solutions.",
     creator: "@birukdjn",
     images: ["/logo.png"],
   },
@@ -97,57 +101,61 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Person",
-      "@id": "https://birukdjn.vercel.app/#person",
-      "name": "Biruk Dejene",
-      "jobTitle": "Software Engineer",
-      "worksFor": {
+      "@id": `${siteConfig.siteUrl}/#person`,
+      name: siteConfig.name,
+      jobTitle: siteConfig.role,
+      worksFor: {
         "@type": "Organization",
-        "name": "Arifpay Financial Technologies",
-        "url": "https://arifpay.net"
+        name: siteConfig.company,
+        url: siteConfig.companyUrl,
       },
-      "alumniOf": {
+      alumniOf: {
         "@type": "EducationalOrganization",
-        "name": "Hawassa University",
-        "sameAs": "https://www.hu.edu.et"
+        name: siteConfig.graduation.institution,
+        sameAs: siteConfig.graduation.institutionUrl,
       },
-      "url": "https://birukdjn.vercel.app",
-      "sameAs": [
-        "https://github.com/birukdjn",
-        "https://linkedin.com/in/birukdjn",
-        "https://twitter.com/birukdjn"
+      url: siteConfig.siteUrl,
+      sameAs: [
+        siteConfig.social.github,
+        siteConfig.social.linkedin,
+        siteConfig.social.twitter,
       ],
-      "knowsAbout": [
+      knowsAbout: [
         "Software Engineering",
+        "Technical Leadership",
         "Payment Gateway Systems",
+        "Spring Boot (Java)",
         ".NET Core / C#",
-        "ASP.NET Core Web API",
+        "Go (Golang)",
+        "Node.js & Express",
         "React & Next.js",
         "TypeScript",
-        "PostgreSQL & Database Design",
-        "MySQL & Relational Database Design",
+        "PostgreSQL & MySQL",
         "Microservices Architecture",
         "Docker & CI/CD",
-        "OWASP & Application Security"
-      ]
+        "OWASP & Application Security",
+      ],
     },
     {
       "@type": "WebSite",
-      "@id": "https://birukdjn.vercel.app/#website",
-      "url": "https://birukdjn.vercel.app",
-      "name": "Biruk Dejene - Software Engineer Portfolio",
-      "publisher": {
-        "@id": "https://birukdjn.vercel.app/#person"
-      }
-    }
-  ]
+      "@id": `${siteConfig.siteUrl}/#website`,
+      url: siteConfig.siteUrl,
+      name: `${siteConfig.name} - ${siteConfig.role} Portfolio`,
+      publisher: {
+        "@id": `${siteConfig.siteUrl}/#person`,
+      },
+    },
+  ],
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${inter.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

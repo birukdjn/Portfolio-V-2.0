@@ -2,18 +2,20 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { X, Menu, FileText, Download, Award, Clock } from "lucide-react";
+import { X, Menu, FileText, Download, Award, Search } from "lucide-react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 
-const NavLink = ({ href, children, mobile = false, onClick, activeSection }) => {
-  const id = href.replace("/#", ""); 
-  const isActive = activeSection === id;
+const NavLink = ({ href, children, mobile = false, onClick, activeSection, pathname }) => {
+  const id = href === "/" ? "home" : href.replace("/#", "");
+  const isRouteMatch = href.startsWith("/") && !href.startsWith("/#") && pathname === href;
+  const isSectionMatch = pathname === "/" && activeSection === id;
+  const isActive = isRouteMatch || isSectionMatch;
 
   if (mobile) {
     return (
-      <Link 
-        href={href} 
+      <Link
+        href={href}
         onClick={onClick}
         className={`block py-3 px-6 text-lg hover:text-white transition-colors duration-200 ${
           isActive ? "text-white bg-indigo-600" : "text-gray-300"
@@ -23,14 +25,14 @@ const NavLink = ({ href, children, mobile = false, onClick, activeSection }) => 
       </Link>
     );
   }
-  
+
   return (
     <Link
       href={href}
       className={`py-2 border-b-2 transition-colors duration-200 ${
         isActive
-          ? "border-indigo-600 text-white"
-          : "border-transparent text-slate-300 hover:text-white hover:border-indigo-600"
+          ? "border-indigo-500 text-white"
+          : "border-transparent text-slate-300 hover:text-white hover:border-indigo-500"
       }`}
     >
       {children}
@@ -38,11 +40,16 @@ const NavLink = ({ href, children, mobile = false, onClick, activeSection }) => 
   );
 };
 
-export default function Navbar() {
-  const [activeSection, setActiveSection] = useState("Home");
-  const [open, setOpen] = useState(false);
+export default function Navbar({ onOpenCommandPalette }) {
+  const [activeSection, setActiveSection] = useState("home");
+  const [openForPath, setOpenForPath] = useState(null);
   const [time, setTime] = useState("");
   const pathname = usePathname();
+
+  const open = openForPath === pathname;
+  const setOpen = (next) => {
+    setOpenForPath(next ? pathname : null);
+  };
 
   // Real-time clock in UTC+3 (Addis Ababa)
   useEffect(() => {
@@ -63,7 +70,15 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ["home", "about", "skills", "projects", "experience", "blogs", "contact", "certifications"];
+      const sections = [
+        "home",
+        "about",
+        "skills",
+        "projects",
+        "experience",
+        "blogs",
+        "contact",
+      ];
       let current = "home";
 
       sections.forEach((id) => {
@@ -79,29 +94,24 @@ export default function Navbar() {
       setActiveSection(current);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
+    if (!open) return;
     const handleClickOutside = (event) => {
-      if (open && !event.target.closest('nav')) {
-        setOpen(false);
+      if (!event.target.closest("nav")) {
+        setOpenForPath(null);
       }
     };
 
-    if (open) {
-      document.addEventListener('click', handleClickOutside);
-      return () => document.removeEventListener('click', handleClickOutside);
-    }
+    document.addEventListener("click", handleClickOutside);
+    return () => document.removeEventListener("click", handleClickOutside);
   }, [open]);
 
   return (
-    <nav className="w-full bg-slate-900 fixed top-0 left-0 z-50 shadow-lg border-b border-gray-800">
+    <nav className="w-full bg-slate-900/95 backdrop-blur-md fixed top-0 left-0 z-50 shadow-lg border-b border-slate-800">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:bg-indigo-600 focus:text-white focus:rounded-md focus:font-mono focus:text-xs"
@@ -122,7 +132,7 @@ export default function Navbar() {
               priority
             />
             <div className="flex flex-col">
-              <span className="font-bold text-xl bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent leading-none">
+              <span className="font-bold text-xl bg-gradient-to-r from-indigo-400 to-purple-300 bg-clip-text text-transparent leading-none">
                 Birukdjn
               </span>
               {time && (
@@ -135,32 +145,47 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Menu */}
-          <ul className="hidden md:flex space-x-6 font-medium text-sm">
-            <li><NavLink href="/" activeSection={activeSection}>Home</NavLink></li>
-            <li><NavLink href="/#about" activeSection={activeSection}>About</NavLink></li>
-            <li><NavLink href="/#skills" activeSection={activeSection}>Skills</NavLink></li>
-            <li><NavLink href="/#projects" activeSection={activeSection}>Projects</NavLink></li>
-            <li><NavLink href="/#experience" activeSection={activeSection}>Experience</NavLink></li>
-            <li><NavLink href="/#blogs" activeSection={activeSection}>Blogs</NavLink></li>
-            <li><NavLink href="/#contact" activeSection={activeSection}>Contact</NavLink></li>
+          <ul className="hidden lg:flex space-x-5 font-medium text-sm">
+            <li><NavLink href="/" activeSection={activeSection} pathname={pathname}>Home</NavLink></li>
+            <li><NavLink href="/#about" activeSection={activeSection} pathname={pathname}>About</NavLink></li>
+            <li><NavLink href="/#skills" activeSection={activeSection} pathname={pathname}>Skills</NavLink></li>
+            <li><NavLink href="/#projects" activeSection={activeSection} pathname={pathname}>Projects</NavLink></li>
+            <li><NavLink href="/#experience" activeSection={activeSection} pathname={pathname}>Experience</NavLink></li>
+            <li><NavLink href="/#blogs" activeSection={activeSection} pathname={pathname}>Blogs</NavLink></li>
+            <li><NavLink href="/#contact" activeSection={activeSection} pathname={pathname}>Contact</NavLink></li>
           </ul>
         </div>
 
-        {/* Right Section */}   
+        {/* Right Section */}
         <div className="flex items-center space-x-2">
-          <a
+          {onOpenCommandPalette && (
+            <button
+              type="button"
+              onClick={onOpenCommandPalette}
+              className="hidden sm:flex items-center space-x-2 bg-slate-950/80 hover:bg-slate-800 border border-slate-700 hover:border-indigo-500/50 text-slate-300 hover:text-white px-2.5 py-1.5 rounded-md transition-colors text-xs font-mono"
+              aria-label="Open command palette"
+              title="Quick navigation (Ctrl/Cmd + K)"
+            >
+              <Search className="w-3.5 h-3.5 text-indigo-400" />
+              <span className="hidden xl:inline">Search</span>
+              <kbd className="px-1.5 py-0.5 text-[10px] bg-slate-800 border border-slate-700 rounded text-slate-400">
+                ⌘K
+              </kbd>
+            </button>
+          )}
+
+          <Link
             href="/certifications"
-            className="hidden md:flex items-center space-x-2 border-1 border-white hover:bg-slate-200 text-white hover:text-indigo-600 px-3 py-1.5 rounded-sm transition-colors duration-200"
+            className="hidden md:flex items-center space-x-2 border border-slate-700 hover:border-indigo-500/60 hover:bg-slate-800 text-slate-200 hover:text-white px-3 py-1.5 rounded-md transition-colors duration-200"
           >
-            <span className="group flex items-center space-x-2">
-              <Award className="h-4 w-4" />
-              <span className="text-sm font-medium">Certifications</span>
-            </span>
-          </a>
+            <Award className="h-4 w-4 text-indigo-400" />
+            <span className="text-sm font-medium">Certifications</span>
+          </Link>
+
           <a
             href="/resume.pdf"
-            download
-            className="flex items-center space-x-2 bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 rounded-sm transition-colors duration-200"
+            download="Biruk_Dejene_Resume.pdf"
+            className="flex items-center space-x-2 bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1.5 rounded-md transition-colors duration-200 shadow-sm"
           >
             <span className="group flex items-center space-x-2">
               <FileText className="h-4 w-4 group-hover:hidden" />
@@ -171,8 +196,9 @@ export default function Navbar() {
 
           {/* Mobile Toggle */}
           <button
+            type="button"
             onClick={() => setOpen(!open)}
-            className="md:hidden text-gray-400 focus:outline-none hover:text-white p-2 rounded-lg hover:bg-gray-800 transition-colors"
+            className="lg:hidden text-gray-400 focus:outline-none hover:text-white p-2 rounded-lg hover:bg-gray-800 transition-colors"
             aria-label="Toggle menu"
             aria-expanded={open}
           >
@@ -183,32 +209,16 @@ export default function Navbar() {
 
       {/* Mobile Dropdown */}
       {open && (
-        <div className="md:hidden bg-gray-900 border-t border-gray-800 shadow-xl animate-in slide-in-from-top duration-300">
+        <div className="lg:hidden bg-slate-900 border-t border-slate-800 shadow-xl">
           <ul className="flex flex-col py-2">
-            <li>
-              <NavLink href="/" mobile activeSection={activeSection} onClick={() => setOpen(false)}>Home</NavLink>
-            </li>
-            <li>
-              <NavLink href="/#about" mobile activeSection={activeSection} onClick={() => setOpen(false)}>About</NavLink>
-            </li>
-            <li>
-              <NavLink href="/#skills" mobile activeSection={activeSection} onClick={() => setOpen(false)}>Skills</NavLink>
-            </li>
-            <li>
-              <NavLink href="/#projects" mobile activeSection={activeSection} onClick={() => setOpen(false)}>Projects</NavLink>
-            </li> 
-            <li>
-              <NavLink href="/#experience" mobile activeSection={activeSection} onClick={() => setOpen(false)}>Experience</NavLink>
-            </li> 
-            <li>
-              <NavLink href="/#blogs" mobile activeSection={activeSection} onClick={() => setOpen(false)}>Blogs</NavLink>
-            </li>
-            <li>
-              <NavLink href="/#contact" mobile activeSection={activeSection} onClick={() => setOpen(false)}>Contact</NavLink>
-            </li>
-            <li>
-              <NavLink href="/certifications" mobile activeSection={activeSection} onClick={() => setOpen(false)}>Certifications</NavLink>
-            </li>
+            <li><NavLink href="/" mobile activeSection={activeSection} pathname={pathname} onClick={() => setOpen(false)}>Home</NavLink></li>
+            <li><NavLink href="/#about" mobile activeSection={activeSection} pathname={pathname} onClick={() => setOpen(false)}>About</NavLink></li>
+            <li><NavLink href="/#skills" mobile activeSection={activeSection} pathname={pathname} onClick={() => setOpen(false)}>Skills</NavLink></li>
+            <li><NavLink href="/#projects" mobile activeSection={activeSection} pathname={pathname} onClick={() => setOpen(false)}>Projects</NavLink></li>
+            <li><NavLink href="/#experience" mobile activeSection={activeSection} pathname={pathname} onClick={() => setOpen(false)}>Experience</NavLink></li>
+            <li><NavLink href="/#blogs" mobile activeSection={activeSection} pathname={pathname} onClick={() => setOpen(false)}>Blogs</NavLink></li>
+            <li><NavLink href="/#contact" mobile activeSection={activeSection} pathname={pathname} onClick={() => setOpen(false)}>Contact</NavLink></li>
+            <li><NavLink href="/certifications" mobile activeSection={activeSection} pathname={pathname} onClick={() => setOpen(false)}>Certifications</NavLink></li>
           </ul>
         </div>
       )}

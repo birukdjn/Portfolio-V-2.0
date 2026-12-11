@@ -3,33 +3,20 @@
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Code, Download, ArrowRight, Globe, Terminal, ShieldCheck, Clock, CalendarCheck } from "lucide-react";
-
-const GithubIcon = (props) => (
-  <svg {...props} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-    <path d="M9 18c-4.51 2-5-2-7-2" />
-  </svg>
-);
-
-const LinkedinIcon = (props) => (
-  <svg {...props} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-    <rect x="2" y="9" width="4" height="12" />
-    <circle cx="4" cy="4" r="2" />
-  </svg>
-);
+import { Code, Download, ArrowRight, Globe, Terminal, ShieldCheck, Clock, CalendarCheck, Sparkles } from "lucide-react";
+import { GithubIcon, LinkedinIcon } from "../Components/BrandIcons";
+import { siteConfig } from "../Data/siteConfig";
 
 export default function HeroSection() {
   const primaryTech = [
-    { name: ".NET Core / C#", color: "border-emerald-500/30 text-emerald-400 bg-emerald-950/40" },
+    { name: "Spring Boot / .NET / Go / Node", color: "border-emerald-500/30 text-emerald-400 bg-emerald-950/40" },
     { name: "React 19 / Next.js 16", color: "border-indigo-500/30 text-indigo-400 bg-indigo-950/40" },
-    { name: "PostgreSQL", color: "border-blue-500/30 text-blue-400 bg-blue-950/40" },
-    { name: "Docker & REST APIs", color: "border-purple-500/30 text-purple-400 bg-purple-950/40" }
+    { name: "PostgreSQL & MySQL", color: "border-blue-500/30 text-blue-400 bg-blue-950/40" },
+    { name: "Docker & Microservices", color: "border-purple-500/30 text-purple-400 bg-purple-950/40" }
   ];
 
   return (
-    <section className="relative w-full min-h-[90vh] lg:min-h-screen bg-slate-950 text-white flex items-center justify-center overflow-hidden py-12 sm:py-16 lg:py-24">
+    <section id="home" className="relative w-full min-h-[90vh] lg:min-h-screen bg-slate-950 text-white flex items-center justify-center overflow-hidden py-12 sm:py-16 lg:py-24">
       {/* Enhanced Ambient Background */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-10 left-5 w-48 sm:w-80 h-48 sm:h-80 bg-gradient-to-r from-indigo-600/20 to-purple-600/20 rounded-full blur-3xl animate-float-slow"></div>
@@ -66,6 +53,16 @@ export default function HeroSection() {
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, delay: 0.12 }}
+              className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-purple-950/80 border border-purple-500/30 text-purple-200 text-xs font-mono"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-purple-400" />
+              <span>{siteConfig.role} @ Arifpay</span>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, delay: 0.15 }}
               className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-indigo-950/80 border border-indigo-500/30 text-indigo-300 text-xs font-mono"
             >
@@ -83,7 +80,7 @@ export default function HeroSection() {
               className="text-base sm:text-xl font-medium text-slate-400 flex items-center justify-center lg:justify-start space-x-2"
             >
               <span>Hi, I&apos;m</span>
-              <span className="font-bold text-white tracking-wide">Biruk Dejene</span>
+              <span className="font-bold text-white tracking-wide">{siteConfig.name}</span>
             </motion.div>
 
             <motion.h1 
@@ -93,7 +90,7 @@ export default function HeroSection() {
               transition={{ duration: 0.6, delay: 0.3 }}
             >
               <span className="bg-gradient-to-r from-indigo-400 via-purple-300 to-indigo-200 bg-clip-text text-transparent">
-                Software Engineer
+                {siteConfig.role}
               </span>
             </motion.h1>
             
@@ -103,7 +100,7 @@ export default function HeroSection() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
             >
-              Architecting <span className="font-semibold text-indigo-400">high-throughput payment engines</span>, resilient .NET microservices, and modern full-stack web platforms for global enterprise clients.
+              Architecting <span className="font-semibold text-indigo-400">high-throughput payment engines</span>, resilient backend services (Spring Boot, .NET, Go, Node.js), and modern React/Next.js platforms.
             </motion.p>
           </div>
 
@@ -131,7 +128,7 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.55 }}
           >
-            Software Engineer at <strong className="text-slate-200 font-semibold">Arifpay Financial Technologies</strong> delivering zero-downtime payment gateways, JWT security, and high-concurrency microservices with asynchronous engineering rigor.
+            Tech Lead &amp; Senior Software Engineer at <strong className="text-slate-200 font-semibold">{siteConfig.company}</strong> — leading engineering delivery, zero-downtime payment gateways, JWT/OWASP security, and distributed .NET systems.
           </motion.p>       
 
           {/* Responsive CTA Buttons */}
@@ -142,7 +139,7 @@ export default function HeroSection() {
             transition={{ duration: 0.6, delay: 0.6 }}
           >
             <a
-              href="mailto:birukedjn@gmail.com?subject=Software%20Engineering%20Opportunity"
+              href={`mailto:${siteConfig.email}?subject=Software%20Engineering%20Opportunity`}
               className="group w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold rounded-xl transition-all shadow-lg shadow-indigo-600/25 text-sm cursor-pointer"
             >
               <CalendarCheck className="w-4 h-4 mr-2 group-hover:scale-110 transition-transform text-emerald-400" />
@@ -158,14 +155,14 @@ export default function HeroSection() {
               <span>Explore Work</span>
             </Link>
 
-            <Link
+            <a
               href="/resume.pdf"
-              download
+              download="Biruk_Dejene_Resume.pdf"
               className="group w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-5 py-3.5 bg-slate-900 border border-slate-700 hover:border-indigo-500 hover:bg-slate-800 text-slate-200 font-bold rounded-xl transition-all text-sm"
             >
               <Download className="w-4 h-4 text-indigo-400" />
               <span>Resume</span>
-            </Link>
+            </a>
 
             <div className="flex items-center space-x-2 pt-2 sm:pt-0">
               <a

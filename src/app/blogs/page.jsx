@@ -20,6 +20,7 @@ import {
   Home
 } from "lucide-react";
 import blogs from "../../Data/blogsData";
+import MarkdownRenderer from "../../Components/MarkdownRenderer";
 
 export default function BlogsPage() {
   const [activeArticle, setActiveArticle] = useState(null);
@@ -293,22 +294,28 @@ export default function BlogsPage() {
                     </div>
                     <div>
                       <div className="text-sm font-bold text-white">Biruk Dejene</div>
-                      <div className="text-xs text-slate-400 font-mono">Software Engineer @ Arifpay</div>
+                      <div className="text-xs text-slate-400 font-mono">Tech Lead @ Arifpay</div>
                     </div>
                   </div>
 
-                  <button
-                    onClick={handleShare}
-                    className="p-2 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-lg transition-colors flex items-center space-x-1.5 text-xs"
-                  >
-                    {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Share2 className="w-4 h-4" />}
-                    <span>{copied ? "Link Copied!" : "Share"}</span>
-                  </button>
+                  <div className="flex items-center space-x-2">
+                    <Link
+                      href={`/blogs/${activeArticle.slug}`}
+                      className="px-3 py-2 bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 rounded-lg transition-colors text-xs font-mono"
+                    >
+                      Open Permalink
+                    </Link>
+                    <button
+                      onClick={handleShare}
+                      className="p-2 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-lg transition-colors flex items-center space-x-1.5 text-xs"
+                    >
+                      {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Share2 className="w-4 h-4" />}
+                      <span>{copied ? "Link Copied!" : "Share"}</span>
+                    </button>
+                  </div>
                 </div>
 
-                <div className="prose prose-invert max-w-none space-y-4 text-slate-200 text-sm sm:text-base leading-relaxed">
-                  <div dangerouslySetInnerHTML={{ __html: formatMarkdown(activeArticle.content) }} />
-                </div>
+                <MarkdownRenderer content={activeArticle.content} />
               </div>
             </motion.div>
           </motion.div>
@@ -316,16 +323,4 @@ export default function BlogsPage() {
       </AnimatePresence>
     </main>
   );
-}
-
-function formatMarkdown(content) {
-  if (!content) return "";
-  return content
-    .replace(/^# (.*$)/gim, '<h1 class="text-xl sm:text-2xl font-black text-white mt-4 mb-2">$1</h1>')
-    .replace(/^## (.*$)/gim, '<h2 class="text-lg sm:text-xl font-bold text-indigo-300 mt-5 mb-2">$2</h2>')
-    .replace(/^### (.*$)/gim, '<h3 class="text-base font-bold text-slate-200 mt-4 mb-1">$3</h3>')
-    .replace(/```([\s\S]*?)```/g, '<pre class="bg-slate-950 border border-slate-800 p-4 rounded-xl font-mono text-xs overflow-x-auto text-emerald-300 my-4"><code>$1</code></pre>')
-    .replace(/`([^`]+)`/g, '<code class="bg-slate-950 text-indigo-300 px-1.5 py-0.5 rounded font-mono text-xs border border-slate-800">$1</code>')
-    .replace(/^\- (.*$)/gim, '<li class="ml-4 list-disc text-slate-300 my-1">$1</li>')
-    .replace(/\n\n/g, '<p class="my-3 text-slate-300 leading-relaxed"></p>');
 }

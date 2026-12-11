@@ -2,12 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { X } from "lucide-react";
 
 const commands = [
-  "$ git clone https://github.com/birukdjn/portfolio-v2.0.0.git",
-  "$ cd portfolio-v2.0.0",
-  "$ npm install",
-  "$ npm run dev",
+  "$ git clone https://github.com/birukdjn/portfolio-v-2.0.git",
+  "$ cd portfolio-v-2.0 && npm run dev",
+  "$ whoami -> Biruk Dejene · Tech Lead @ Arifpay",
 ];
 
 export default function TerminalIntro({ onFinish }) {
@@ -18,8 +18,25 @@ export default function TerminalIntro({ onFinish }) {
   const [visible, setVisible] = useState(true);
 
   const hasRun = useRef(false);
+  const dismissedRef = useRef(false);
 
-  // Typing effect
+  const handleDismiss = () => {
+    if (dismissedRef.current) return;
+    dismissedRef.current = true;
+    setVisible(false);
+    setTimeout(() => onFinish?.(), 200);
+  };
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") {
+        handleDismiss();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  });
+
   useEffect(() => {
     if (hasRun.current) return;
     hasRun.current = true;
@@ -28,11 +45,17 @@ export default function TerminalIntro({ onFinish }) {
     let charIndex = 0;
 
     function typeLine() {
+      if (dismissedRef.current) return;
       if (lineIndex < commands.length) {
         const line = commands[lineIndex];
         const typing = setInterval(() => {
+          if (dismissedRef.current) {
+            clearInterval(typing);
+            return;
+          }
           if (charIndex < line.length) {
-            setCurrentLine((prev) => prev + line[charIndex]);
+            const nextChar = line[charIndex];
+            setCurrentLine((prev) => prev + nextChar);
             charIndex++;
           } else {
             clearInterval(typing);
@@ -40,83 +63,98 @@ export default function TerminalIntro({ onFinish }) {
             setCurrentLine("");
             charIndex = 0;
             lineIndex++;
-            setTimeout(typeLine, 100);
+            setTimeout(typeLine, 70);
           }
-        }, 10);
+        }, 8);
       } else {
-        setTimeout(() => setFinished(true), 100);
+        setTimeout(() => setFinished(true), 80);
       }
     }
 
     typeLine();
   }, []);
 
-  // Booting animation and fade out
   useEffect(() => {
-    if (finished) {
-      let dots = 0;
-      const interval = setInterval(() => {
-        dots = (dots + 1) % 4;
-        setBootDots(".".repeat(dots));
-      }, 300);
+    if (!finished) return;
 
-      const timeout = setTimeout(() => {
-        clearInterval(interval);
-        // Smooth fade out before showing portfolio
+    let dots = 0;
+    const interval = setInterval(() => {
+      dots = (dots + 1) % 4;
+      setBootDots(".".repeat(dots));
+    }, 200);
+
+    const timeout = setTimeout(() => {
+      clearInterval(interval);
+      if (!dismissedRef.current) {
+        dismissedRef.current = true;
         setVisible(false);
-        setTimeout(() => onFinish?.(), 800);
-      }, 1000);
+        setTimeout(() => onFinish?.(), 350);
+      }
+    }, 550);
 
-      return () => {
-        clearInterval(interval);
-        clearTimeout(timeout);
-      };
-    }
+    return () => {
+      clearInterval(interval);
+      clearTimeout(timeout);
+    };
   }, [finished, onFinish]);
-
-  if (!visible) return null;
 
   return (
     <AnimatePresence>
-      <motion.div
-        key="intro"
-        className="fixed inset-0 z-50 flex justify-center items-center bg-black"
-        initial={{ opacity: 1 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0, transition: { duration: 1 } }}
-      >
-        <div className="w-[90%] h-[80%] max-w-2xl rounded-lg overflow-hidden shadow-lg border border-gray-700">
-          {/* Terminal Header */}
-          <div className="flex items-center gap-2 bg-gray-800 px-3 py-2">
-            <span className="w-3 h-3 rounded-full bg-red-500"></span>
-            <span className="w-3 h-3 rounded-full bg-yellow-400"></span>
-            <span className="w-3 h-3 rounded-full bg-green-500"></span>
-            <span className="ml-3 text-gray-300 text-sm">
-              birukdjn@portfolio-v-2.0: ~
-            </span>
+      {visible && (
+        <motion.div
+          key="intro"
+          className="fixed inset-0 z-[110] flex justify-center items-center bg-slate-950/95 backdrop-blur-md px-4"
+          initial={{ opacity: 1 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0, transition: { duration: 0.35 } }}
+        >
+          <div className="w-full max-w-2xl rounded-xl overflow-hidden shadow-2xl border border-indigo-500/30 bg-slate-950">
+            {/* Terminal Header */}
+            <div className="flex items-center justify-between bg-slate-900 px-4 py-2.5 border-b border-slate-800">
+              <div className="flex items-center gap-2">
+                <span className="w-3 h-3 rounded-full bg-red-500" />
+                <span className="w-3 h-3 rounded-full bg-yellow-400" />
+                <span className="w-3 h-3 rounded-full bg-green-500" />
+                <span className="ml-2 text-slate-300 text-xs sm:text-sm font-mono">
+                  birukdjn@portfolio-v-2.0: ~
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleDismiss}
+                className="inline-flex items-center gap-1 text-xs font-mono text-slate-400 hover:text-white px-2 py-1 rounded bg-slate-800/80 hover:bg-slate-800 transition-colors"
+                aria-label="Skip intro"
+              >
+                <span>Skip (ESC)</span>
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            {/* Terminal Body */}
+            <div className="bg-black/90 text-emerald-400 font-mono p-4 sm:p-6 text-xs sm:text-sm text-left min-h-[180px] space-y-2">
+              {displayed.map((line, idx) => (
+                <p className="break-words" key={idx}>
+                  {line}
+                </p>
+              ))}
+
+              {!finished && (
+                <p className="break-words">
+                  {currentLine}
+                  <span className="animate-pulse">▮</span>
+                </p>
+              )}
+
+              {finished && (
+                <p className="mt-3 text-indigo-300">
+                  Booting portfolio-v-2.0{bootDots}
+                </p>
+              )}
+            </div>
           </div>
-
-          {/* Terminal Body */}
-          <div className="bg-black text-green-400 font-mono md:p-6 p-3 text-wrap text-left min-h-[200px]">
-            {displayed.map((line, idx) => (
-              <p className="text-wrap" key={idx}>{line}</p>
-            ))}
-
-            {!finished && (
-              <p>
-                {currentLine}
-                <span className="animate-pulse">▮</span>
-              </p>
-            )}
-
-            {finished && (
-              <p className="mt-4 text-green-300">
-                🚀 Booting portfolio-v-2.0{bootDots}
-              </p>
-            )}
-          </div>
-        </div>
-      </motion.div>
+        </motion.div>
+      )}
     </AnimatePresence>
   );
 }

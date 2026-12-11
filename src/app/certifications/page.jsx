@@ -33,6 +33,21 @@ const fadeInUp = {
   visible: { opacity: 1, y: 0 }
 };
 
+const CERT_PARTICLES = [
+  { x: 90, y: 140, duration: 3.5, delay: 0.3 },
+  { x: 240, y: 310, duration: 4.2, delay: 0.8 },
+  { x: 390, y: 110, duration: 3.8, delay: 1.2 },
+  { x: 540, y: 420, duration: 4.5, delay: 0.5 },
+  { x: 690, y: 200, duration: 3.4, delay: 1.6 },
+  { x: 820, y: 360, duration: 4.1, delay: 0.7 },
+  { x: 950, y: 170, duration: 3.9, delay: 1.4 },
+  { x: 180, y: 480, duration: 4.3, delay: 0.4 },
+  { x: 470, y: 260, duration: 3.6, delay: 1.0 },
+  { x: 760, y: 510, duration: 4.4, delay: 1.8 },
+  { x: 320, y: 600, duration: 3.7, delay: 0.6 },
+  { x: 620, y: 90, duration: 4.0, delay: 1.3 },
+];
+
 export default function Certificates() {
   const [selectedCertificate, setSelectedCertificate] = useState(null);
   const [filter, setFilter] = useState("all");
@@ -40,20 +55,18 @@ export default function Certificates() {
   const [sortBy, setSortBy] = useState("date");
   const [sortOrder, setSortOrder] = useState("desc");
   const [viewMode, setViewMode] = useState("grid");
-  const [isSearching, setIsSearching] = useState(false);
 
   // Categories with counts
   const categories = useMemo(() => {
-    const categoryList = ["all", "Frontend", "Backend", "Cloud", "Framework", "Programing", "DevOps", "Full Stack"];
-    
+    const categoryList = ["all", "Cloud", "Architecture", "Backend", "Programming", "C#", "OCI"];
+
     // Calculate counts for each category
     const categoryCounts = { all: certificatesData.length };
-    
+
     certificatesData.forEach(cert => {
       cert.tags.forEach(tag => {
         const lowerTag = tag.toLowerCase();
-        // Find matching category (case-insensitive)
-        const matchedCategory = categoryList.find(cat => 
+        const matchedCategory = categoryList.find(cat =>
           cat.toLowerCase() === lowerTag
         );
         if (matchedCategory && matchedCategory !== "all") {
@@ -61,7 +74,7 @@ export default function Certificates() {
         }
       });
     });
-    
+
     return categoryList.map(category => ({
       id: category,
       name: category.charAt(0).toUpperCase() + category.slice(1),
@@ -71,33 +84,31 @@ export default function Certificates() {
 
   // Filter and sort certificates
   const filteredCertificates = useMemo(() => {
-    setIsSearching(true);
-    
-    let filtered = certificatesData.filter(cert => {
-      const matchesFilter = filter === "all" || 
+    const filtered = certificatesData.filter(cert => {
+      const matchesFilter = filter === "all" ||
         cert.tags.some(tag => tag.toLowerCase() === filter.toLowerCase());
-      
+
       const matchesSearch = searchQuery === "" ||
         cert.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
         cert.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
         cert.issuer.toLowerCase().includes(searchQuery.toLowerCase()) ||
         cert.skills.some(skill => skill.toLowerCase().includes(searchQuery.toLowerCase()));
-      
+
       return matchesFilter && matchesSearch;
     });
 
-    // Apply sorting
     filtered.sort((a, b) => {
       let comparison = 0;
-      
-      switch(sortBy) {
+
+      switch (sortBy) {
         case "date":
           comparison = new Date(b.date) - new Date(a.date);
           break;
-        case "level":
+        case "level": {
           const levelOrder = { "Advanced": 3, "Intermediate": 2, "Beginner": 1 };
           comparison = (levelOrder[b.level] || 0) - (levelOrder[a.level] || 0);
           break;
+        }
         case "name":
           comparison = a.title.localeCompare(b.title);
           break;
@@ -105,12 +116,10 @@ export default function Certificates() {
           comparison = (parseInt(b.duration) || 0) - (parseInt(a.duration) || 0);
           break;
       }
-      
+
       return sortOrder === "desc" ? comparison : -comparison;
     });
 
-    // Simulate search delay for better UX
-    setTimeout(() => setIsSearching(false), 300);
     return filtered;
   }, [filter, searchQuery, sortBy, sortOrder]);
 
@@ -121,18 +130,10 @@ export default function Certificates() {
     recent: certificatesData.filter(c => new Date(c.date) > new Date('2024-01-01')).length
   };
 
-  // Debounce search
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      // Search logic is handled in useMemo
-    }, 300);
-    return () => clearTimeout(timer);
-  }, [searchQuery]);
-
   return (
     <section id="certificates" className="relative min-h-screen py-20 bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-950 text-white overflow-hidden">
       {/* Enhanced Animated Background */}
-      <div className="absolute inset-0 overflow-hidden">
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {/* Animated Gradient Orbs */}
         <div className="absolute top-20 left-10 w-64 h-64 bg-gradient-to-r from-indigo-600/15 to-purple-600/15 rounded-full blur-3xl animate-float-slow"></div>
         <div className="absolute bottom-32 right-20 w-72 h-72 bg-gradient-to-r from-blue-600/10 to-indigo-600/10 rounded-full blur-3xl animate-float-medium delay-1000"></div>
@@ -141,25 +142,25 @@ export default function Certificates() {
         {/* Git-inspired Grid Pattern */}
         <div className="absolute inset-0 bg-[linear-gradient(rgba(99,102,241,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(99,102,241,0.03)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,black,transparent)]"></div>
 
-        {/* Animated Code-like Particles */}
+        {/* Deterministic Animated Particles */}
         <div className="absolute inset-0">
-          {[...Array(12)].map((_, i) => (
+          {CERT_PARTICLES.map((p, i) => (
             <motion.div
               key={i}
               className="absolute w-1 h-1 bg-indigo-400/20 rounded-full"
               initial={{
                 opacity: 0,
-                x: Math.random() * 1000,
-                y: Math.random() * 1000
+                x: p.x,
+                y: p.y
               }}
               animate={{
                 opacity: [0, 0.5, 0],
-                y: [0, -60],
+                y: [p.y, p.y - 60],
               }}
               transition={{
-                duration: 3 + Math.random() * 2,
+                duration: p.duration,
                 repeat: Infinity,
-                delay: Math.random() * 2,
+                delay: p.delay,
                 ease: "easeInOut"
               }}
             />
@@ -339,10 +340,15 @@ export default function Certificates() {
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="w-full pl-10 pr-4 py-2.5 bg-slate-900/50 border border-indigo-500/30 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/30 transition-colors"
                   />
-                  {isSearching && (
-                    <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
-                      <Loader2 className="w-4 h-4 text-indigo-400 animate-spin" />
-                    </div>
+                  {searchQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setSearchQuery("")}
+                      className="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-white"
+                      aria-label="Clear search"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
                   )}
                 </div>
               </div>
@@ -437,7 +443,7 @@ export default function Certificates() {
                 <div className="flex items-center justify-between">
                   <div className="text-sm text-slate-300">
                     Search results for:{" "}
-                    <span className="text-indigo-400 font-medium">"{searchQuery}"</span>
+                    <span className="text-indigo-400 font-medium">&quot;{searchQuery}&quot;</span>
                   </div>
                   <button
                     onClick={() => setSearchQuery("")}
@@ -479,23 +485,6 @@ export default function Certificates() {
           </div>
         </motion.div>
 
-        {/* Loading State */}
-        <AnimatePresence>
-          {isSearching && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="flex justify-center items-center py-20"
-            >
-              <div className="text-center">
-                <div className="w-16 h-16 border-4 border-indigo-500/30 border-t-indigo-500 rounded-full animate-spin mx-auto mb-4"></div>
-                <p className="text-slate-400">Searching certificates...</p>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
         {/* Certificates Grid/List */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -504,14 +493,14 @@ export default function Certificates() {
           viewport={{ once: true }}
           className={`${viewMode === "grid" ? "grid md:grid-cols-2 lg:grid-cols-3 gap-6" : "space-y-4"} mb-12`}
         >
-          {filteredCertificates.length === 0 && !isSearching ? (
+          {filteredCertificates.length === 0 ? (
             <div className="col-span-full text-center py-20">
               <div className="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-full flex items-center justify-center border border-slate-700/50">
                 <Search className="w-12 h-12 text-slate-600" />
               </div>
               <h3 className="text-2xl font-bold text-white mb-2">No certificates found</h3>
               <p className="text-slate-400 max-w-md mx-auto">
-                Try adjusting your search or filter criteria to find what you're looking for.
+                Try adjusting your search or filter criteria to find what you&apos;re looking for.
               </p>
               <button
                 onClick={() => {

@@ -1,13 +1,10 @@
-"use client";
-
-import dynamic from "next/dynamic";
-const Hero = dynamic(() => import("../Pages/hero"), { ssr: false });
-const About = dynamic(() => import("../Pages/about"), { ssr: false });
-const Skills = dynamic(() => import("../Pages/skills"), { ssr: false });
-const Projects = dynamic(() => import("../Pages/projects"), { ssr: false });
-const Experience = dynamic(() => import("../Pages/experience"), { ssr: false });
-const Blogs = dynamic(() => import("../Pages/blogs"), { ssr: false });
-const Contact = dynamic(() => import("../Pages/contact"), { ssr: false });
+import Hero from "../Pages/hero";
+import About from "../Pages/about";
+import Skills from "../Pages/skills";
+import Projects from "../Pages/projects";
+import Experience from "../Pages/experience";
+import Blogs from "../Pages/blogs";
+import Contact from "../Pages/contact";
 
 export default function Home() {
   return (
