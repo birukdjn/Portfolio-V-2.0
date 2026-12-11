@@ -66,7 +66,26 @@ export default function About() {
           setTotal("500+");
         };
       });
-    return () => {
+    const remoteReadiness = [
+    {
+      label: "Timezone Overlap",
+      detail: "UTC+3 (EAT) — Full EU/UK workday & 4–5h US East Coast overlap",
+    },
+    {
+      label: "Async Leadership",
+      detail: "Clear RFCs, ADRs, structured PR reviews, and predictable sprint delivery",
+    },
+    {
+      label: "Fast Growth Track",
+      detail: ".NET Dev → Senior Software Engineer → Tech Lead in 8 months at Arifpay",
+    },
+    {
+      label: "Engagement Ready",
+      detail: "Open to full-time international remote roles & B2B engineering contracts",
+    },
+  ];
+
+  return () => {
       isMounted = false; 
     };
   }, []);
@@ -159,6 +178,25 @@ export default function About() {
       branch: "main/ci-cd",
       status: "active"
     }
+  ];
+
+  const remoteReadiness = [
+    {
+      label: "Timezone Overlap",
+      detail: "UTC+3 (EAT) — Full EU/UK workday & 4–5h US East Coast overlap",
+    },
+    {
+      label: "Async Leadership",
+      detail: "Clear RFCs, ADRs, structured PR reviews, and predictable sprint delivery",
+    },
+    {
+      label: "Fast Growth Track",
+      detail: ".NET Dev → Senior Software Engineer → Tech Lead in 8 months at Arifpay",
+    },
+    {
+      label: "Engagement Ready",
+      detail: "Open to full-time international remote roles & B2B engineering contracts",
+    },
   ];
 
   return (
@@ -354,6 +392,28 @@ export default function About() {
           </motion.div>
         </div>
 
+        {/* Global Remote Readiness Strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          viewport={{ once: true }}
+          className="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+        >
+          {remoteReadiness.map((item) => (
+            <div
+              key={item.label}
+              className="bg-slate-900/80 backdrop-blur-xl border border-indigo-500/20 hover:border-indigo-500/40 rounded-xl p-4 space-y-1.5 transition-all"
+            >
+              <div className="text-xs font-mono text-indigo-300 flex items-center space-x-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                <span>{item.label}</span>
+              </div>
+              <p className="text-xs text-slate-300 leading-relaxed">{item.detail}</p>
+            </div>
+          ))}
+        </motion.div>
+
         {/* Call to Action */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -365,10 +425,10 @@ export default function About() {
           <div className="bg-slate-900/80 backdrop-blur-xl border border-slate-800 rounded-2xl p-6 sm:p-8 hover:border-indigo-500/40 transition-all max-w-3xl mx-auto space-y-4">
             <h3 className="text-xl sm:text-2xl font-bold text-white flex items-center justify-center space-x-2">
               <GitPullRequest className="w-5 h-5 text-indigo-400" />
-              <span>Looking for a Dedicated Software Engineer?</span>
+              <span>Looking for a Tech Lead or Senior Full-Stack Engineer?</span>
             </h3>
             <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-              I am open to full-stack, backend, and payment systems engineering positions with ambitious teams worldwide. Let&apos;s build resilient systems together.
+              I partner with international engineering teams on full-time remote roles and high-impact B2B contracts across Spring Boot, .NET, Go, Node.js, and React/Next.js. Let&apos;s build resilient systems together.
             </p>
             
             <div className="pt-2 flex justify-center">

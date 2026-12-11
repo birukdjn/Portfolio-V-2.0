@@ -20,7 +20,9 @@ import {
 import blogs from "../Data/blogsData";
 import MarkdownRenderer from "../Components/MarkdownRenderer";
 
-const latestBlogs = blogs.slice(0, 6);
+const latestBlogs = [...blogs]
+  .sort((a, b) => new Date(b.date) - new Date(a.date))
+  .slice(0, 6);
 
 export default function Blogs() {
   const [activeArticle, setActiveArticle] = useState(null);

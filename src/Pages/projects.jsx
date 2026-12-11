@@ -26,7 +26,7 @@ export default function Projects() {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeModalProject, setActiveModalProject] = useState(null);
 
-  const categories = ["All", "C#", "TypeScript", "JavaScript", "Python"];
+  const categories = ["All", "C#", "TypeScript", "JavaScript", "Python", "Payment Gateway"];
 
   const filteredProjects = manualProjects.filter((p) => {
     const matchesCategory =

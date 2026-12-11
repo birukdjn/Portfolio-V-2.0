@@ -50,9 +50,17 @@ export default function Experience() {
                 {/* Header Row */}
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-3 border-b border-slate-800">
                   <div>
-                    <h3 className="text-base sm:text-xl font-bold text-white group-hover:text-indigo-300 transition-colors">
-                      {exp.title}
-                    </h3>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="text-base sm:text-xl font-bold text-white group-hover:text-indigo-300 transition-colors">
+                        {exp.title}
+                      </h3>
+                      {exp.period.includes("Present") && (
+                        <span className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-950/80 border border-emerald-500/40 text-emerald-300">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                          <span>Current Role</span>
+                        </span>
+                      )}
+                    </div>
                     <div className="flex flex-wrap items-center gap-3 text-sm text-indigo-300 font-semibold mt-1">
                       <span className="flex items-center space-x-1">
                         <Building2 className="w-4 h-4 text-indigo-400" />

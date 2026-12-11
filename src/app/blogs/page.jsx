@@ -28,7 +28,7 @@ export default function BlogsPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [copied, setCopied] = useState(false);
 
-  const categories = ["All", ".NET 10", "Docker", "Spring Boot", "Redis", "Security", "Kafka", "System Design", "Performance", "Deployment"];
+  const categories = ["All", ...new Set(blogs.map((b) => b.category))];
 
   const filteredBlogs = blogs.filter((blog) => {
     const matchesCat = selectedCategory === "All" || blog.category === selectedCategory;
