@@ -4,10 +4,13 @@ import { NextResponse } from 'next/server';
 export async function GET() {
   try {
     const token = process.env.GITHUB_TOKEN;
-    const username = "birukdjn";
+    const username = process.env.GITHUB_USERNAME || "birukdjn";
 
     if (!token) {
-      return NextResponse.json({ error: "Token missing" }, { status: 500 });
+      return NextResponse.json(
+        { totalContributions: null, configured: false },
+        { status: 200 }
+      );
     }
 
     const query = `
@@ -30,14 +33,21 @@ export async function GET() {
       },
       body: JSON.stringify({ query }),
       // Cache the result for 1 hour (3600 seconds)
-      next: { revalidate: 3600 } 
+      next: { revalidate: 3600 }
     });
 
+    if (!response.ok) {
+      return NextResponse.json(
+        { totalContributions: null, error: "GitHub API request failed" },
+        { status: 200 }
+      );
+    }
+
     const data = await response.json();
-    const total = data?.data?.user?.contributionsCollection?.contributionCalendar?.totalContributions || 0;
+    const total = data?.data?.user?.contributionsCollection?.contributionCalendar?.totalContributions ?? null;
 
     return NextResponse.json({ totalContributions: total });
-  } catch (error) {
-    return NextResponse.json({ totalContributions: 0 }, { status: 500 });
+  } catch {
+    return NextResponse.json({ totalContributions: null }, { status: 200 });
   }
 }

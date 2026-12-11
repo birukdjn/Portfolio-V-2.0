@@ -52,10 +52,13 @@ export default function About() {
   useEffect(() => {
     let isMounted = true; 
     fetch("/api/contributions")
-      .then(res => res.json())
+      .then(res => {
+        if (!res.ok) throw new Error("Failed to fetch contributions");
+        return res.json();
+      })
       .then(data => {
-        if (isMounted && data.totalContributions) {
-          setTotal(String(data.totalContributions));
+        if (isMounted) {
+          setTotal(data.totalContributions ? String(data.totalContributions) : "500+");
         }
       })
       .catch(() => {
