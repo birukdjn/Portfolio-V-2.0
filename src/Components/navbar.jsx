@@ -5,6 +5,7 @@ import Link from "next/link";
 import { X, Menu, FileText, Download, Award, Search } from "lucide-react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { siteConfig } from "../Data/siteConfig";
 
 const NavLink = ({ href, children, mobile = false, onClick, activeSection, pathname }) => {
   const id = href === "/" ? "home" : href.replace("/#", "");
@@ -192,18 +193,26 @@ export default function Navbar({ onOpenCommandPalette }) {
             <span className="text-sm font-medium">Certifications</span>
           </Link>
 
-          <a
-            href="/resume.pdf"
-            download="Biruk_Dejene_Resume.pdf"
-            className="flex items-center space-x-1.5 xs:space-x-2 bg-indigo-600 hover:bg-indigo-500 text-white px-2.5 xs:px-3 py-1.5 rounded-md transition-colors duration-200 shadow-sm"
-            aria-label="Download Resume PDF"
-          >
-            <span className="group flex items-center space-x-1.5 xs:space-x-2">
-              <FileText className="h-4 w-4 group-hover:hidden" />
-              <Download className="hidden h-4 w-4 group-hover:flex" />
-              <span className="hidden xs:inline text-xs sm:text-sm font-medium">Resume</span>
-            </span>
-          </a>
+          <div className="flex items-stretch rounded-md overflow-hidden shadow-sm">
+            <Link
+              href="/cv"
+              className="flex items-center space-x-1.5 xs:space-x-2 bg-indigo-600 hover:bg-indigo-500 text-white px-2.5 xs:px-3 py-1.5 transition-colors duration-200"
+              aria-label="View CV online"
+              title="View CV in browser"
+            >
+              <FileText className="h-4 w-4" />
+              <span className="hidden xs:inline text-xs sm:text-sm font-medium">CV</span>
+            </Link>
+            <a
+              href={siteConfig.resumePath}
+              download={siteConfig.resumeDownloadName}
+              className="hidden sm:flex items-center px-2 bg-indigo-700 hover:bg-indigo-500 text-white border-l border-indigo-500/50 transition-colors duration-200"
+              aria-label="Download CV PDF"
+              title="Download CV PDF"
+            >
+              <Download className="h-3.5 w-3.5" />
+            </a>
+          </div>
 
           {/* Mobile & Tablet Toggle */}
           <button
@@ -231,6 +240,7 @@ export default function Navbar({ onOpenCommandPalette }) {
             <li><NavLink href="/#blogs" mobile activeSection={activeSection} pathname={pathname} onClick={() => setOpen(false)}>Blogs</NavLink></li>
             <li><NavLink href="/#contact" mobile activeSection={activeSection} pathname={pathname} onClick={() => setOpen(false)}>Contact</NavLink></li>
             <li><NavLink href="/certifications" mobile activeSection={activeSection} pathname={pathname} onClick={() => setOpen(false)}>Certifications</NavLink></li>
+            <li><NavLink href="/cv" mobile activeSection={activeSection} pathname={pathname} onClick={() => setOpen(false)}>View CV</NavLink></li>
           </ul>
         </div>
       )}

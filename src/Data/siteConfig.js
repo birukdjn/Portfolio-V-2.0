@@ -8,6 +8,8 @@ export const siteConfig = {
   location: "Addis Ababa, Ethiopia",
   timezone: "EAT (UTC+3)",
   email: "birukedjn@gmail.com",
+  resumePath: "/Biruk%20Dejene%20CV%20.pdf",
+  resumeDownloadName: "Biruk_Dejene_CV.pdf",
   siteUrl: "https://birukdjn.vercel.app",
   graduation: {
     degree: "BSc in Computer Science",

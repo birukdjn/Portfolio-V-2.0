@@ -31,10 +31,10 @@ const skills = {
 };
 
 export const currentlyExploring = [
-  { name: "Kafka & Event-Driven Systems", icon: "📡" },
-  { name: "gRPC & High-Throughput Services", icon: "🚀" },
-  { name: ".NET Aspire & Cloud-Native", icon: "⚡" },
-  { name: "Kubernetes & Service Mesh", icon: "☸️" },
+  { name: "Kong API Gateway 3.16 / 3.9.5", icon: "🛡️" },
+  { name: "Envoy 1.40.2 & NGINX 1.30.9", icon: "⚖️" },
+  { name: "Apache Kafka 4.4.0 (KRaft)", icon: "📡" },
+  { name: "PostgreSQL 19.0 Internals", icon: "🐘" },
 ];
 
 export default skills;

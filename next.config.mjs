@@ -43,6 +43,7 @@ const nextConfig = {
               "img-src 'self' data: blob: https://images.unsplash.com https://raw.githubusercontent.com",
               "font-src 'self' data: https://fonts.googleapis.com https://fonts.gstatic.com",
               "connect-src 'self' https://api.github.com",
+              "frame-src 'self'",
               "frame-ancestors 'self'",
               "object-src 'none'",
               "base-uri 'self'",

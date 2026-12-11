@@ -41,6 +41,7 @@ export default function CommandPalette({ open, onClose }) {
       { id: "allProjects", label: "All GitHub Repositories", hint: "/allProjects", section: "Pages", icon: Layers, href: "/allProjects" },
       { id: "allBlogs", label: "All Blog Articles", hint: "/blogs", section: "Pages", icon: BookOpen, href: "/blogs" },
       { id: "certifications", label: "Verified Certifications", hint: "/certifications", section: "Pages", icon: Award, href: "/certifications" },
+      { id: "view-cv", label: "View CV / Resume Online", hint: "/cv", section: "Pages", icon: Download, href: "/cv" },
       {
         id: "json-profile",
         label: "Open Developer JSON Profile (/api/profile)",
@@ -66,14 +67,14 @@ export default function CommandPalette({ open, onClose }) {
       },
       {
         id: "resume",
-        label: "Download Resume (PDF)",
-        hint: "/resume.pdf",
+        label: "Download Resume / CV (PDF)",
+        hint: "Biruk Dejene CV .pdf",
         section: "Actions",
         icon: Download,
         action: () => {
           const a = document.createElement("a");
-          a.href = "/resume.pdf";
-          a.download = "Biruk_Dejene_Resume.pdf";
+          a.href = siteConfig.resumePath;
+          a.download = siteConfig.resumeDownloadName;
           a.click();
           onClose();
         },

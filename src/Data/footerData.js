@@ -19,6 +19,7 @@ const quickLinks = [
   { name: "Blog", href: "/#blogs", branch: "feature/blog" },
   { name: "Contact", href: "/#contact", branch: "main" },
   { name: "Certifications", href: "/certifications", branch: "verified" },
+  { name: "View CV", href: "/cv", branch: "pdf/web" },
 ];
 
 const socialLinks = [

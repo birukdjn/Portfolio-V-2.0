@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
@@ -22,11 +23,15 @@ import {
 import blogs from "../../Data/blogsData";
 import MarkdownRenderer from "../../Components/MarkdownRenderer";
 
-export default function BlogsPage() {
+function BlogsPageContent() {
+  const searchParams = useSearchParams();
+  const initialQuery = searchParams.get("q") || "";
   const [activeArticle, setActiveArticle] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState("All");
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState(initialQuery);
   const [copied, setCopied] = useState(false);
+
+  const sortedBlogs = [...blogs].sort((a, b) => new Date(b.date) - new Date(a.date));
 
   useEffect(() => {
     if (!activeArticle) return;
@@ -37,10 +42,12 @@ export default function BlogsPage() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [activeArticle]);
 
-  const categories = ["All", ...new Set(blogs.map((b) => b.category))];
+  const categories = ["All", "Exploring", ...new Set(sortedBlogs.map((b) => b.category))];
 
-  const filteredBlogs = blogs.filter((blog) => {
-    const matchesCat = selectedCategory === "All" || blog.category === selectedCategory;
+  const filteredBlogs = sortedBlogs.filter((blog) => {
+    const matchesCat =
+      selectedCategory === "All" ||
+      (selectedCategory === "Exploring" ? Boolean(blog.exploring) : blog.category === selectedCategory);
     const query = searchQuery.toLowerCase().trim();
     const matchesSearch =
       !query ||
@@ -138,15 +145,17 @@ export default function BlogsPage() {
           </div>
         </motion.div>
 
-        {/* Blogs Grid — 12 articles in 4×3 layout */}
+        {/* Blogs Grid */}
         <div className="flex items-center justify-between mb-2">
           <p className="text-xs font-mono text-slate-400">
-            Showing <span className="text-indigo-400 font-semibold">{Math.min(filteredBlogs.length, 12)}</span> of <span className="text-indigo-400 font-semibold">{filteredBlogs.length}</span> articles
+            Showing <span className="text-indigo-400 font-semibold">{filteredBlogs.length}</span> of <span className="text-indigo-400 font-semibold">{sortedBlogs.length}</span> articles
           </p>
-          <span className="text-[11px] font-mono text-slate-600">4 × 3 grid</span>
+          <span className="text-[11px] font-mono text-slate-500">
+            Kong 3.16 · Envoy 1.40.2 · Kafka 4.4.0 · PostgreSQL 19.0
+          </span>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 2xl:gap-6">
-          {filteredBlogs.slice(0, 12).map((blog, index) => (
+          {filteredBlogs.map((blog, index) => (
             <motion.article
               key={blog.title}
               initial={{ opacity: 0, y: 30 }}
@@ -176,7 +185,12 @@ export default function BlogsPage() {
                     </span>
                   </div>
 
-                  <div className="absolute top-3 right-3">
+                  <div className="absolute top-3 right-3 flex items-center gap-1.5">
+                    {blog.exploring && (
+                      <span className="bg-emerald-600/90 text-white px-2 py-1 rounded-full text-[10px] font-mono font-semibold backdrop-blur-md border border-emerald-400/30">
+                        Exploring
+                      </span>
+                    )}
                     <span className="bg-indigo-600/90 text-white px-2.5 py-1 rounded-full text-xs font-semibold backdrop-blur-md border border-indigo-400/30">
                       {blog.category}
                     </span>
@@ -331,5 +345,13 @@ export default function BlogsPage() {
         )}
       </AnimatePresence>
     </div>
+  );
+}
+
+export default function BlogsPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-slate-950" />}>
+      <BlogsPageContent />
+    </Suspense>
   );
 }

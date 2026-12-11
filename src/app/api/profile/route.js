@@ -31,7 +31,7 @@ export async function GET() {
     links: {
       portfolio: siteConfig.siteUrl,
       email: siteConfig.email,
-      resume: `${siteConfig.siteUrl}/resume.pdf`,
+      resume: `${siteConfig.siteUrl}${siteConfig.resumePath}`,
       ...siteConfig.social,
     },
   });

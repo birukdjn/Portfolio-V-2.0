@@ -15,7 +15,8 @@ import {
   Eye,
   X,
   Share2,
-  Check
+  Check,
+  Sparkles,
 } from "lucide-react";
 import blogs from "../Data/blogsData";
 import MarkdownRenderer from "../Components/MarkdownRenderer";
@@ -60,12 +61,34 @@ export default function Blogs() {
 
       <div className="relative layout-container z-10">
         <SectionHeader
-          eyebrow="Technical Writing & Architecture Notes"
+          eyebrow="Technical Writing & Active Exploration"
           icon={BookOpen}
           title="Engineering"
-          highlight="Articles & Insights"
-          subtitle="Deep dives on .NET 10 microservices, Spring Boot, PostgreSQL tuning, Docker containerization, Redis caching, and OWASP security."
+          highlight="Articles & Reading Notes"
+          subtitle="Exploring Kong Gateway 3.16 / 3.9.5, Envoy 1.40.2 & NGINX 1.30.9 load balancers, Apache Kafka 4.4.0, and PostgreSQL 19.0 alongside .NET 11 / 10 LTS, Spring Boot 4.2.0, and Go 1.27.5."
         />
+
+        {/* Currently Reading & Exploring Radar */}
+        <div className="mb-8 sm:mb-10 flex flex-wrap items-center justify-center gap-2">
+          <span className="inline-flex items-center space-x-1.5 text-xs font-mono text-emerald-300 bg-emerald-950/60 border border-emerald-500/30 px-3 py-1.5 rounded-full">
+            <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+            <span>Currently Reading &amp; Exploring:</span>
+          </span>
+          {[
+            { label: "Kong Gateway 3.16 / 3.9.5", q: "Kong" },
+            { label: "Envoy 1.40.2 / NGINX 1.30.9", q: "Load" },
+            { label: "Apache Kafka 4.4.0", q: "Kafka" },
+            { label: "PostgreSQL 19.0", q: "PostgreSQL 19" },
+          ].map((topic) => (
+            <Link
+              key={topic.label}
+              href={`/blogs?q=${encodeURIComponent(topic.q)}`}
+              className="text-xs font-mono text-indigo-300 hover:text-white bg-slate-900/80 hover:bg-indigo-600/20 border border-slate-800 hover:border-indigo-500/40 px-3 py-1.5 rounded-full transition-colors"
+            >
+              {topic.label}
+            </Link>
+          ))}
+        </div>
 
         {/* Blogs Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mb-10 sm:mb-12">
@@ -105,7 +128,12 @@ export default function Blogs() {
                   </div>
 
                   {/* Category Badge */}
-                  <div className="absolute top-3 right-3">
+                  <div className="absolute top-3 right-3 flex items-center gap-1.5">
+                    {blog.exploring && (
+                      <span className="bg-emerald-600/90 text-white px-2 py-1 rounded-full text-[10px] font-mono font-semibold backdrop-blur-md border border-emerald-400/30">
+                        Exploring
+                      </span>
+                    )}
                     <span className="bg-indigo-600/90 text-white px-2.5 py-1 rounded-full text-xs font-semibold backdrop-blur-md border border-indigo-400/30">
                       {blog.category}
                     </span>

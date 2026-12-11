@@ -700,6 +700,263 @@ The router automatically:
 - Use \`@key\` entities to compose cross-service relationships transparently.
 - Always implement DataLoader in subgraphs to prevent N+1 query explosions.
 `
+  },
+  {
+    id: "kong-api-gateway-3-16",
+    slug: "exploring-kong-api-gateway-3-16-declarative-routing-and-payment-edge-security",
+    title: "Exploring Kong API Gateway 3.16 / 3.9.5: Declarative Routing & Edge Security",
+    excerpt: "Notes from exploring Kong Gateway 3.16.0.4 (Enterprise) and 3.9.5 (OSS) in DB-less declarative mode, Redis-backed rate limiting, JWT/HMAC verification, and upstream health checks.",
+    date: "2026-12-09",
+    readTime: 8,
+    category: "API Gateway",
+    exploring: true,
+    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80",
+    fallbackIcon: "🛡️",
+    tags: ["Kong 3.16", "Kong 3.9.5", "API Gateway", "Rate Limiting", "Exploring"],
+    branch: "explore/kong-3.16",
+    commits: 22,
+    views: 310,
+    lastCommit: "Today",
+    content: `
+# Exploring Kong API Gateway 3.16 / 3.9.5: Declarative Routing & Edge Security
+
+As microservices scale across **.NET 10.0.16 / 11.0.1**, **Spring Boot 4.2.0**, and **Go 1.27.5**, duplicating authentication, rate limiting, and request-size enforcement inside every backend service becomes brittle. Lately I have been reading and benchmarking **Kong API Gateway** (Enterprise **3.16.0.4** and OSS **3.9.5**) in DB-less declarative mode as a unified edge control plane.
+
+---
+
+## Why Kong 3.16 / 3.9.5 Stands Out
+
+1. **DB-less Declarative Config (\`kong.yml\`):** Version-control routes, upstreams, and plugins directly in Git and roll them out via CI/CD without managing a runtime config database.
+2. **High-Performance Router (AT-Trie) & NGINX Hardening:** Fast path/header matching with the latest upstream NGINX security patches in 3.16.0.4.
+3. **Composable Security Plugins:** Offload JWT validation, HMAC signature checks, IP restrictions, and correlation IDs before traffic reaches core payment services.
+
+---
+
+## Declarative Payment Gateway Route Example
+
+\`\`\`yaml
+_format_version: "3.0"
+services:
+  - name: payment-core-service
+    url: http://payment-upstream
+    routes:
+      - name: checkout-api
+        paths:
+          - /api/v1/payments
+        methods: ["POST", "GET"]
+    plugins:
+      - name: rate-limiting
+        config:
+          minute: 120
+          policy: redis
+          redis_host: redis-cluster
+      - name: correlation-id
+        config:
+          header_name: X-Request-ID
+          generator: uuid#counter
+          echo_downstream: true
+
+upstreams:
+  - name: payment-upstream
+    algorithm: least-connections
+    healthchecks:
+      active:
+        healthy:
+          interval: 5
+          http_statuses: [200]
+        unhealthy:
+          http_failures: 3
+    targets:
+      - target: payment-api-1:8080
+        weight: 100
+      - target: payment-api-2:8080
+        weight: 100
+\`\`\`
+
+---
+
+## Key Exploration Takeaways
+
+- **Redis-backed rate limiting** protects merchant checkout endpoints from burst abuse across multi-node gateway replicas.
+- **Active + passive health checks** automatically evict degraded backend pods before users see 502 errors.
+- **Centralized correlation IDs** make tracing requests across Kong, .NET, Spring Boot, and Go workers effortless.
+`
+  },
+  {
+    id: "modern-load-balancers",
+    slug: "deep-dive-into-modern-load-balancers-l4-vs-l7-envoy-and-canary-routing",
+    title: "Modern Load Balancers: L4 vs L7, Envoy 1.40.2, NGINX 1.30.9 & Canary Routing",
+    excerpt: "Exploring modern traffic engineering with Envoy Proxy 1.40.2 and NGINX 1.30.9 (1.31.11 mainline), EWMA & least-connections algorithms, circuit breaking, and connection draining.",
+    date: "2026-12-05",
+    readTime: 7,
+    category: "Load Balancing",
+    exploring: true,
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
+    fallbackIcon: "⚖️",
+    tags: ["Load Balancer", "Envoy 1.40.2", "NGINX 1.30.9", "High Availability", "Exploring"],
+    branch: "explore/envoy-nginx",
+    commits: 19,
+    views: 275,
+    lastCommit: "2 days ago",
+    content: `
+# Modern Load Balancers: L4 vs L7, Envoy 1.40.2 & NGINX 1.30.9
+
+High availability in payment and real-time systems depends heavily on how traffic is distributed across backend instances. I have been studying modern **L4 and L7 load balancing** internals across **Envoy Proxy 1.40.2** and **NGINX 1.30.9** (mainline **1.31.11**) to reduce p99 tail latency during traffic spikes and deployments.
+
+---
+
+## L4 (Transport) vs L7 (Application) Balancing
+
+- **L4 Load Balancing (TCP/UDP):** Ultra-low overhead packet forwarding based on IP/port—ideal for raw throughput and TLS passthrough.
+- **L7 Load Balancing (HTTP/2 & gRPC):** Inspects paths, headers, and status codes to enable weighted canary rollouts, retries on idempotent \`GET\` requests, and per-route timeouts.
+
+---
+
+## Algorithms That Matter in Practice
+
+1. **Least Connections / EWMA (Peak EWMA):** Routes new requests to the instance with the lowest active load and fastest recent response time rather than naive Round Robin.
+2. **Consistent Hashing (Ring Hash):** Keeps cache-heavy or sticky requests hitting the same backend shard to maximize local cache hit rates.
+3. **Outlier Detection & Circuit Breaking:** Temporarily ejects slow or 5xx-throwing upstream instances so one unhealthy container cannot trigger cascading timeouts.
+
+---
+
+## Envoy 1.40.2 Upstream Resilience Snippet
+
+\`\`\`yaml
+clusters:
+  - name: settlement_service
+    connect_timeout: 0.5s
+    lb_policy: LEAST_REQUEST
+    circuit_breakers:
+      thresholds:
+        - max_connections: 1024
+          max_pending_requests: 256
+          max_requests: 1024
+          max_retries: 3
+    outlier_detection:
+      consecutive_5xx: 5
+      interval: 10s
+      base_ejection_time: 30s
+\`\`\`
+
+---
+
+## Key Exploration Takeaways
+
+- Always pair load balancing with **graceful connection draining** (\`SIGTERM\` pre-stop hooks) so zero in-flight checkout requests drop during deploys.
+- Use **weighted traffic splitting** (e.g., 95% stable / 5% canary) to validate new releases safely on real traffic.
+`
+  },
+  {
+    id: "kafka-kraft-latest",
+    slug: "exploring-apache-kafka-kraft-mode-zookeeper-free-event-streaming",
+    title: "Exploring Apache Kafka 4.4.0 in KRaft Mode: ZooKeeper-Free Event Streaming",
+    excerpt: "Reading and testing Apache Kafka 4.4.0 with KRaft metadata consensus, deterministic merchant partition ordering, idempotent producers, and outbox event pipelines.",
+    date: "2026-11-28",
+    readTime: 9,
+    category: "Kafka",
+    exploring: true,
+    image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80",
+    fallbackIcon: "📡",
+    tags: ["Kafka 4.4.0", "KRaft", "Event-Driven", "Microservices", "Exploring"],
+    branch: "explore/kafka-4.4",
+    commits: 24,
+    views: 340,
+    lastCommit: "4 days ago",
+    content: `
+# Exploring Apache Kafka 4.4.0 in KRaft Mode: ZooKeeper-Free Event Streaming
+
+**Apache Kafka 4.4.0** runs natively on **KRaft (Kafka Raft Metadata mode)** without Apache ZooKeeper. I have been exploring how Kafka 4.4.0 simplifies cluster topology, speeds up controller failover, and pairs with the Transactional Outbox pattern for financial event streams.
+
+---
+
+## What Stands Out in Apache Kafka 4.4.0
+
+1. **Pure KRaft Control Plane:** Metadata lives inside an internal Raft quorum topic (\`__cluster_metadata\`), removing ZooKeeper operational overhead entirely.
+2. **Faster Controller Failover & Partition Scaling:** Clusters recover metadata state in milliseconds and support far higher partition counts cleanly.
+3. **Lean Local & CI Containers:** Running \`apache/kafka:4.4.0\` or \`apache/kafka-native:4.4.0\` simplifies multi-broker Docker Compose environments for integration tests.
+
+---
+
+## Reliable Producer Settings for Payment Events
+
+\`\`\`properties
+# Guarantee ordering & zero silent message loss
+acks=all
+enable.idempotence=true
+retries=2147483647
+max.in.flight.requests.per.connection=5
+compression.type=lz4
+\`\`\`
+
+---
+
+## Partition Key Design & Consumer Safety
+
+- Key payment events by \`merchant_id\` or \`transaction_id\` so state transitions (\`INITIATED -> AUTHORIZED -> SETTLED\`) stay strictly ordered within a single partition.
+- Pair Kafka consumers with **idempotent database upsert checks** (tracking \`event_id\`) so at-least-once delivery never creates duplicate ledger entries.
+- Route unprocessable payloads to a **Dead Letter Topic (DLT)** instead of blocking consumer group lag for healthy merchants.
+`
+  },
+  {
+    id: "exploring-postgres-19",
+    slug: "exploring-postgresql-19-repack-concurrently-and-pg-plan-advice",
+    title: "Exploring PostgreSQL 19.0: REPACK CONCURRENTLY, pg_plan_advice & Standby Consistency",
+    excerpt: "Exploring PostgreSQL 19.0 highlights: zero-downtime REPACK (CONCURRENTLY), pg_plan_advice query plan stability, standby read-your-writes consistency, and PgBouncer pooling.",
+    date: "2026-11-20",
+    readTime: 8,
+    category: "PostgreSQL",
+    exploring: true,
+    image: "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=1200&q=80",
+    fallbackIcon: "🐘",
+    tags: ["PostgreSQL 19.0", "Database", "SQL Tuning", "PgBouncer", "Exploring"],
+    branch: "explore/postgres-19",
+    commits: 26,
+    views: 390,
+    lastCommit: "This week",
+    content: `
+# Exploring PostgreSQL 19.0: REPACK CONCURRENTLY, pg_plan_advice & Standby Consistency
+
+PostgreSQL remains the backbone of reliable transactional backends. Lately I have been reading and testing **PostgreSQL 19.0**—especially \`REPACK (CONCURRENTLY)\`, \`pg_plan_advice\` for predictable query plans, standby read-your-writes consistency, and expanded logical replication.
+
+---
+
+## Highlights I Am Exploring in PostgreSQL 19.0
+
+1. **\`REPACK (CONCURRENTLY)\`:** Reclaims table bloat and optimizes physical storage layout for active workloads without blocking concurrent reads and writes.
+2. **\`pg_plan_advice\` Extension:** Provides fine-grained control over query plan stability so latency-critical payment queries do not regress unexpectedly.
+3. **Standby Read-Your-Writes Consistency:** Built-in support for reading recent writes safely from read replicas, reducing pressure on the primary database.
+
+---
+
+## Online Table Optimization & Webhook JSON Querying
+
+\`\`\`sql
+-- Optimize bloated high-churn transaction/audit tables online in PostgreSQL 19.0
+REPACK (CONCURRENTLY) merchant_settlements;
+
+-- Query structured webhook payloads cleanly
+SELECT jt.event_id, jt.merchant_id, jt.amount
+FROM raw_webhooks w,
+JSON_TABLE(
+  w.payload,
+  '$' COLUMNS (
+    event_id    TEXT          PATH '$.id',
+    merchant_id TEXT          PATH '$.merchant.id',
+    amount      NUMERIC(14,2) PATH '$.amount'
+  )
+) AS jt
+WHERE w.received_at >= NOW() - INTERVAL '1 day';
+\`\`\`
+
+---
+
+## Production Checklist for High-Concurrency Services
+
+- Front PostgreSQL 19.0 with **PgBouncer (transaction pooling)** so hundreds of .NET, Spring Boot, and Go workers share a lean pool of backend connections.
+- Partition high-volume audit/event logs by month so old partitions can be archived or dropped without bloat.
+- Combine **covering indexes (\`INCLUDE\`)** with keyset pagination for instant merchant dashboard queries.
+`
   }
 ];
 

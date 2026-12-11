@@ -13,6 +13,7 @@ import {
   CalendarCheck,
   Sparkles,
   CheckCircle2,
+  Eye,
 } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "../Components/BrandIcons";
 import { siteConfig } from "../Data/siteConfig";
@@ -168,14 +169,24 @@ export default function HeroSection() {
               <span>Case Studies</span>
             </Link>
 
-            <a
-              href="/resume.pdf"
-              download="Biruk_Dejene_Resume.pdf"
-              className="group w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-5 py-3.5 bg-slate-900 border border-slate-700 hover:border-indigo-500 hover:bg-slate-800 text-slate-200 font-bold rounded-xl transition-all text-sm"
-            >
-              <Download className="w-4 h-4 text-indigo-400" />
-              <span>Resume</span>
-            </a>
+            <div className="w-full sm:w-auto inline-flex items-stretch rounded-xl overflow-hidden border border-slate-700 hover:border-indigo-500 bg-slate-900 transition-all">
+              <Link
+                href="/cv"
+                className="group flex-1 sm:flex-initial inline-flex items-center justify-center space-x-2 px-4 py-3.5 hover:bg-slate-800 text-slate-200 font-bold text-sm transition-colors"
+              >
+                <Eye className="w-4 h-4 text-indigo-400" />
+                <span>View CV</span>
+              </Link>
+              <a
+                href={siteConfig.resumePath}
+                download={siteConfig.resumeDownloadName}
+                className="inline-flex items-center justify-center px-3.5 py-3.5 border-l border-slate-700 hover:bg-slate-800 text-indigo-300 hover:text-white transition-colors"
+                aria-label="Download CV PDF"
+                title="Download CV PDF"
+              >
+                <Download className="w-4 h-4" />
+              </a>
+            </div>
 
             <div className="flex items-center space-x-2 pt-2 sm:pt-0">
               <a
