@@ -2,12 +2,28 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
-import { Calendar, Clock, ArrowLeft, Share2, Check } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Calendar, Clock, ArrowLeft, ArrowRight, Share2, Check } from "lucide-react";
 import MarkdownRenderer from "../../../Components/MarkdownRenderer";
 
-export default function BlogDetailClient({ blog }) {
+export default function BlogDetailClient({ blog, prevBlog, nextBlog }) {
   const [copied, setCopied] = useState(false);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const scrollTop = window.scrollY;
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight <= 0) {
+        setProgress(0);
+        return;
+      }
+      setProgress(Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)));
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const handleShare = () => {
     if (navigator?.clipboard) {
@@ -19,6 +35,14 @@ export default function BlogDetailClient({ blog }) {
 
   return (
     <main className="relative py-24 sm:py-28 bg-slate-950 text-white min-h-screen overflow-hidden">
+      {/* Reading Progress Bar */}
+      <div className="fixed top-[72px] left-0 right-0 h-0.5 bg-slate-900 z-40">
+        <div
+          className="h-full bg-gradient-to-r from-indigo-500 to-purple-400 transition-[width] duration-75"
+          style={{ width: `${progress}%` }}
+        />
+      </div>
+
       {/* Background Orbs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-20 left-10 w-64 h-64 bg-gradient-to-r from-indigo-600/15 to-purple-600/15 rounded-full blur-3xl animate-float-slow"></div>
@@ -119,6 +143,43 @@ export default function BlogDetailClient({ blog }) {
         <article className="bg-slate-900/80 backdrop-blur-xl border border-slate-800 rounded-2xl p-6 sm:p-10 shadow-xl">
           <MarkdownRenderer content={blog.content} />
         </article>
+
+        {/* Previous / Next Article Navigation */}
+        {(prevBlog || nextBlog) && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            {prevBlog ? (
+              <Link
+                href={`/blogs/${prevBlog.slug}`}
+                className="group bg-slate-900/80 border border-slate-800 hover:border-indigo-500/40 rounded-xl p-4 transition-all space-y-1"
+              >
+                <div className="text-[11px] font-mono text-slate-400 flex items-center space-x-1">
+                  <ArrowLeft className="w-3 h-3 text-indigo-400 group-hover:-translate-x-0.5 transition-transform" />
+                  <span>Previous Article</span>
+                </div>
+                <div className="text-sm font-bold text-white group-hover:text-indigo-300 line-clamp-1">
+                  {prevBlog.title}
+                </div>
+              </Link>
+            ) : (
+              <div />
+            )}
+
+            {nextBlog && (
+              <Link
+                href={`/blogs/${nextBlog.slug}`}
+                className="group bg-slate-900/80 border border-slate-800 hover:border-indigo-500/40 rounded-xl p-4 transition-all space-y-1 sm:text-right"
+              >
+                <div className="text-[11px] font-mono text-slate-400 flex items-center sm:justify-end space-x-1">
+                  <span>Next Article</span>
+                  <ArrowRight className="w-3 h-3 text-indigo-400 group-hover:translate-x-0.5 transition-transform" />
+                </div>
+                <div className="text-sm font-bold text-white group-hover:text-indigo-300 line-clamp-1">
+                  {nextBlog.title}
+                </div>
+              </Link>
+            )}
+          </div>
+        )}
       </div>
     </main>
   );

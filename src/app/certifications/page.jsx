@@ -56,6 +56,15 @@ export default function Certificates() {
   const [sortOrder, setSortOrder] = useState("desc");
   const [viewMode, setViewMode] = useState("grid");
 
+  useEffect(() => {
+    if (!selectedCertificate) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setSelectedCertificate(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedCertificate]);
+
   // Categories with counts
   const categories = useMemo(() => {
     const categoryList = ["all", "Cloud", "Architecture", "Backend", "Programming", "C#", "OCI"];

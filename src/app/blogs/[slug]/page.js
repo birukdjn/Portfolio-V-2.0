@@ -3,8 +3,10 @@ import blogs from "../../../Data/blogsData";
 import { siteConfig } from "../../../Data/siteConfig";
 import BlogDetailClient from "./BlogDetailClient";
 
-function findBlog(slugParam) {
-  return blogs.find(
+const sortedBlogs = [...blogs].sort((a, b) => new Date(b.date) - new Date(a.date));
+
+function findBlogIndex(slugParam) {
+  return sortedBlogs.findIndex(
     (b) =>
       b.id === slugParam ||
       b.slug === slugParam ||
@@ -16,14 +18,15 @@ function findBlog(slugParam) {
 }
 
 export async function generateStaticParams() {
-  return blogs.map((blog) => ({
+  return sortedBlogs.map((blog) => ({
     slug: blog.slug,
   }));
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const blog = findBlog(slug);
+  const idx = findBlogIndex(slug);
+  const blog = idx >= 0 ? sortedBlogs[idx] : null;
 
   if (!blog) {
     return {
@@ -59,11 +62,18 @@ export async function generateMetadata({ params }) {
 
 export default async function BlogDetailPage({ params }) {
   const { slug } = await params;
-  const blog = findBlog(slug);
+  const idx = findBlogIndex(slug);
 
-  if (!blog) {
+  if (idx < 0) {
     notFound();
   }
 
-  return <BlogDetailClient blog={blog} />;
+  const blog = sortedBlogs[idx];
+  const prevBlog = idx > 0 ? { slug: sortedBlogs[idx - 1].slug, title: sortedBlogs[idx - 1].title } : null;
+  const nextBlog =
+    idx < sortedBlogs.length - 1
+      ? { slug: sortedBlogs[idx + 1].slug, title: sortedBlogs[idx + 1].title }
+      : null;
+
+  return <BlogDetailClient blog={blog} prevBlog={prevBlog} nextBlog={nextBlog} />;
 }

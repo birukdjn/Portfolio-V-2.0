@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
@@ -27,6 +27,15 @@ const latestBlogs = [...blogs]
 export default function Blogs() {
   const [activeArticle, setActiveArticle] = useState(null);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!activeArticle) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setActiveArticle(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeArticle]);
 
   const handleShare = (blog) => {
     if (navigator.clipboard) {

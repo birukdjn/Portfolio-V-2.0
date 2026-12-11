@@ -34,12 +34,24 @@ export default function CommandPalette({ open, onClose }) {
       { id: "about", label: "About & Engineering Philosophy", hint: "#about", section: "Navigation", icon: User, href: "/#about" },
       { id: "skills", label: "Technical Proficiency", hint: "#skills", section: "Navigation", icon: Cpu, href: "/#skills" },
       { id: "projects", label: "Featured Projects", hint: "#projects", section: "Navigation", icon: FolderGit2, href: "/#projects" },
-      { id: "experience", label: "Work Experience & Promotion Track", hint: "#experience", section: "Navigation", icon: Briefcase, href: "/#experience" },
+      { id: "architecture", label: "Architecture & Engineering Playbook", hint: "#architecture", section: "Navigation", icon: Terminal, href: "/#architecture" },
+      { id: "experience", label: "Work Experience", hint: "#experience", section: "Navigation", icon: Briefcase, href: "/#experience" },
       { id: "blogs", label: "Engineering Articles & Insights", hint: "#blogs", section: "Navigation", icon: BookOpen, href: "/#blogs" },
       { id: "contact", label: "Contact & Direct Email", hint: "#contact", section: "Navigation", icon: Mail, href: "/#contact" },
       { id: "allProjects", label: "All GitHub Repositories", hint: "/allProjects", section: "Pages", icon: Layers, href: "/allProjects" },
       { id: "allBlogs", label: "All Blog Articles", hint: "/blogs", section: "Pages", icon: BookOpen, href: "/blogs" },
       { id: "certifications", label: "Verified Certifications", hint: "/certifications", section: "Pages", icon: Award, href: "/certifications" },
+      {
+        id: "json-profile",
+        label: "Open Developer JSON Profile (/api/profile)",
+        hint: "API",
+        section: "Actions",
+        icon: Terminal,
+        action: () => {
+          window.open("/api/profile", "_blank", "noopener,noreferrer");
+          onClose();
+        },
+      },
       {
         id: "copy-email",
         label: `Copy Email (${siteConfig.email})`,

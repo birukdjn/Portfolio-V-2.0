@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { manualProjects } from "../Data/manualProjects";
@@ -25,6 +25,15 @@ export default function Projects() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [activeModalProject, setActiveModalProject] = useState(null);
+
+  useEffect(() => {
+    if (!activeModalProject) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setActiveModalProject(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeModalProject]);
 
   const categories = ["All", "C#", "TypeScript", "JavaScript", "Python", "Payment Gateway"];
 
